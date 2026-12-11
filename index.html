@@ -1,0 +1,2769 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>루리움 (Lurium) — 붉은 나비가 인도하는 이승과 저승의 경계</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Gowun Batang, Noto Serif KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E0B14',
+            obsidianLight: '#161121',
+            hanji: '#F0EAE1',
+            hanjiPaper: '#F4EFE6',
+            hanjiInk: '#2A2421',
+            muted: '#A89BB0',
+            crimson: '#D92B4B',
+            crimsonGlow: '#FF4567',
+            plum: '#2A173B',
+            plumLight: '#4A235A',
+            gold: '#E8C67A',
+            goldDeep: '#C8A252',
+          },
+          fontFamily: {
+            brand: ['"Cormorant Garamond"', 'serif'],
+            batang: ['"Gowun Batang"', '"Noto Serif KR"', 'serif'],
+            serifkr: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       Base Variables, Typography & Custom Scrollbar
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #0E0B14;
+      --text-hanji: #F0EAE1;
+      --accent-plum: #2A173B;
+      --accent-plum-light: #4A235A;
+      --accent-crimson: #D92B4B;
+      --accent-gold: #E8C67A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-hanji);
+    }
+
+    body {
+      font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-hanji);
+      overflow-x: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .text-center h1,
+    .text-center h2,
+    .text-center p {
+      text-wrap: balance;
+    }
+
+    /* Ambient dark plum & crimson mist backdrop for main platform */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 18% 10%, rgba(74, 35, 90, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 84% 24%, rgba(217, 43, 75, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(42, 23, 59, 0.35) 0%, transparent 55%),
+        #0E0B14;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 198, 122, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(232, 198, 122, 0.5);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* =====================================================================
+       Intro Overlay & Luminous Glass Terrarium Orb
+       ===================================================================== */
+    #intro-overlay {
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s ease;
+    }
+    #intro-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .terrarium-orb-wrap {
+      animation: orbFloat 6.5s ease-in-out infinite;
+    }
+
+    .terrarium-orb {
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 18%, transparent 44%),
+        radial-gradient(circle at 50% 60%, rgba(232, 198, 122, 0.16) 0%, rgba(74, 35, 90, 0.42) 48%, rgba(14, 11, 20, 0.94) 88%);
+      box-shadow:
+        inset 0 0 38px rgba(232, 198, 122, 0.16),
+        inset -14px -20px 40px rgba(14, 11, 20, 0.88),
+        inset 10px 12px 26px rgba(240, 234, 225, 0.16),
+        0 0 58px rgba(74, 35, 90, 0.55),
+        0 0 28px rgba(232, 198, 122, 0.14),
+        0 24px 55px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(232, 198, 122, 0.34);
+      overflow: hidden;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Glass specular rim & reflection overlay (stays on top of custom photo/video too) */
+    .terrarium-glass-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 46%),
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(14, 11, 20, 0.65) 100%);
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.26),
+        inset 0 -10px 24px rgba(14, 11, 20, 0.72);
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Mist Drift */
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(-7%) scale(1.02); opacity: 0.6; }
+      50% { transform: translateX(7%) scale(1.08); opacity: 0.92; }
+    }
+    .mist-layer {
+      animation: mistDrift 10s ease-in-out infinite;
+    }
+    .mist-layer-2 {
+      animation: mistDrift 14s ease-in-out infinite reverse;
+    }
+
+    /* Fireflies */
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.25; }
+      40% { transform: translate(8px, -11px) scale(1.25); opacity: 1; }
+      75% { transform: translate(-5px, -6px) scale(0.95); opacity: 0.65; }
+    }
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #FFE8A8;
+      box-shadow: 0 0 9px 2px rgba(232, 198, 122, 0.9);
+      animation: fireflyFloat var(--dur, 5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Fluttering Crimson Butterflies */
+    @keyframes butterflyPath1 {
+      0%, 100% { transform: translate(0, 0) rotate(-14deg) scale(1); }
+      25% { transform: translate(16px, -14px) rotate(6deg) scale(1.06); }
+      50% { transform: translate(26px, -3px) rotate(-6deg) scale(0.94); }
+      75% { transform: translate(9px, 8px) rotate(-18deg) scale(1.02); }
+    }
+    @keyframes butterflyPath2 {
+      0%, 100% { transform: translate(0, 0) rotate(14deg) scale(0.86); }
+      33% { transform: translate(-16px, -11px) rotate(-8deg) scale(0.95); }
+      66% { transform: translate(-7px, 11px) rotate(10deg) scale(0.82); }
+    }
+    @keyframes wingBeat {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.42); }
+    }
+    .butterfly-1 {
+      animation: butterflyPath1 9s ease-in-out infinite;
+    }
+    .butterfly-2 {
+      animation: butterflyPath2 11s ease-in-out infinite;
+    }
+    .butterfly-wings {
+      transform-origin: center;
+      animation: wingBeat 0.72s ease-in-out infinite;
+    }
+
+    /* Warm Palace Lantern & Door Pulse */
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 5px rgba(232, 198, 122, 0.75)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 11px rgba(255, 220, 130, 0.98)); }
+    }
+    .palace-glow {
+      animation: lanternPulse 3.8s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       Intro Enter Button: Dark Plum -> Shimmering Sparkling Gold Bloom
+       ===================================================================== */
+    #enter-site-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: color 0.4s ease, border-color 0.4s ease, box-shadow 0.45s ease, transform 0.25s ease;
+    }
+
+    /* Soft gold bloom fill layer */
+    #enter-site-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, #C8A252 0%, #E8C67A 35%, #FFF1C2 55%, #E8C67A 75%, #C8A252 100%);
+      background-size: 220% 100%;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sparkling shimmer sweep */
+    #enter-site-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 55%;
+      height: 200%;
+      z-index: 1;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 252, 235, 0.78) 50%, transparent 100%);
+      transform: rotate(22deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes enterGoldShimmer {
+      0% { left: -75%; opacity: 0.95; }
+      100% { left: 135%; opacity: 0; }
+    }
+
+    #enter-site-btn:hover,
+    #enter-site-btn:active,
+    #enter-site-btn.gold-active {
+      color: #0E0B14;
+      border-color: #FFF1C2;
+      box-shadow: 0 0 28px rgba(232, 198, 122, 0.65), 0 0 56px rgba(232, 198, 122, 0.3);
+    }
+
+    #enter-site-btn:hover::before,
+    #enter-site-btn:active::before,
+    #enter-site-btn.gold-active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #enter-site-btn:hover::after,
+    #enter-site-btn:active::after,
+    #enter-site-btn.gold-active::after {
+      animation: enterGoldShimmer 0.75s ease-out forwards;
+    }
+
+    #enter-site-btn:hover svg,
+    #enter-site-btn:active svg,
+    #enter-site-btn.gold-active svg {
+      color: #0E0B14;
+    }
+
+    #enter-site-btn.gold-active {
+      transform: scale(0.98);
+    }
+
+    /* Gentle View Fade-in */
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: viewFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gallery Card Hover */
+    .novel-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease;
+    }
+    .novel-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(232, 198, 122, 0.5);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.68), 0 0 24px rgba(74, 35, 90, 0.34);
+    }
+
+    /* Reader Surface Themes */
+    .reader-surface {
+      transition: background-color 0.38s ease, color 0.38s ease;
+    }
+    .reader-dark {
+      background-color: #0E0B14;
+      color: #F0EAE1;
+    }
+    .reader-hanji {
+      background-color: #F4EFE6;
+      color: #2A2421;
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen selection:bg-crimson/40 selection:text-hanji">
+
+  <!-- =====================================================================
+       1. ENHANCED INTRO LANDING SCREEN (유리구슬 인트로)
+       ===================================================================== -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian px-5 py-6 overflow-y-auto overflow-x-hidden">
+
+    <!-- Optional Full-Screen Custom Media Backdrop (hidden until '전체 배경' mode is active) -->
+    <div id="intro-fullscreen-backdrop" class="fixed inset-0 z-0 hidden pointer-events-none overflow-hidden">
+      <img id="fs-custom-img" src="" alt="루리움 배경 이미지" class="hidden w-full h-full object-cover opacity-80" />
+      <video id="fs-custom-video" class="hidden w-full h-full object-cover opacity-80" autoplay muted loop playsinline></video>
+      <!-- Atmospheric dark vignette so text stays crisp -->
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(14,11,20,0.58) 0%, rgba(14,11,20,0.22) 45%, rgba(14,11,20,0.88) 100%);"></div>
+    </div>
+
+    <!-- Animated Rainy Night & Firefly/Butterfly Particle Canvas -->
+    <canvas id="rain-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1] opacity-75"></canvas>
+
+    <!-- Radial Dark Vignette -->
+    <div class="fixed inset-0 pointer-events-none z-[2]" style="background: radial-gradient(circle at center, transparent 20%, rgba(14, 11, 20, 0.84) 88%);"></div>
+
+    <!-- Intro Centerpiece Content -->
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full my-auto py-4">
+
+      <!-- Luminous Spherical Glass Terrarium Orb -->
+      <div id="terrarium-orb-wrap" class="terrarium-orb-wrap relative mb-5 flex flex-col items-center">
+        <div id="terrarium-orb" class="terrarium-orb w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+
+          <!-- Custom Uploaded Media inside the Round Sphere -->
+          <img id="orb-custom-img" src="" alt="내 테라리움 사진" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+          <video id="orb-custom-video" class="hidden absolute inset-0 w-full h-full object-cover z-10" autoplay muted loop playsinline></video>
+
+          <!-- Default Rich Ornate 2-Tier Palace Hanok SVG -->
+          <svg id="orb-default-svg" viewBox="0 0 280 280" class="w-full h-full relative z-10" aria-label="루리움 궁중 누각 유리 테라리움">
+            <defs>
+              <radialGradient id="skyGlow" cx="50%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#4A235A" stop-opacity="0.55" />
+                <stop offset="60%" stop-color="#2A173B" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#0E0B14" stop-opacity="0.95" />
+              </radialGradient>
+              <radialGradient id="moonAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.78" />
+                <stop offset="50%" stop-color="#E8C67A" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#E8C67A" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="plumMist" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6B3A82" stop-opacity="0" />
+                <stop offset="45%" stop-color="#4A235A" stop-opacity="0.56" />
+                <stop offset="100%" stop-color="#150C1F" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="redLightTrail" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF4567" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#D92B4B" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="pondWater" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#F2CE7E" stop-opacity="0.52" />
+                <stop offset="55%" stop-color="#4A235A" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#0E0B14" stop-opacity="0.85" />
+              </radialGradient>
+              <linearGradient id="doorRainbow1" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFD97D" />
+                <stop offset="55%" stop-color="#F49A6E" />
+                <stop offset="100%" stop-color="#D9536F" />
+              </linearGradient>
+              <linearGradient id="doorRainbow2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFE79E" />
+                <stop offset="60%" stop-color="#E8B858" />
+                <stop offset="100%" stop-color="#D97A4A" />
+              </linearGradient>
+              <linearGradient id="doorTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#4CA69E" />
+                <stop offset="100%" stop-color="#225B63" />
+              </linearGradient>
+            </defs>
+
+            <!-- Inner Night Backdrop -->
+            <rect width="280" height="280" fill="url(#skyGlow)" />
+
+            <!-- Soft Lavender Clouds behind Pavilion -->
+            <ellipse cx="135" cy="76" rx="68" ry="24" fill="#6F4285" opacity="0.28" />
+            <ellipse cx="168" cy="92" rx="52" ry="18" fill="#8C59A3" opacity="0.22" />
+
+            <!-- Twinkling Star Dust -->
+            <g fill="#FFEAB5" opacity="0.8">
+              <circle cx="84" cy="48" r="1.2" />
+              <circle cx="152" cy="42" r="1.4" />
+              <circle cx="188" cy="56" r="1" />
+              <circle cx="62" cy="82" r="1.1" />
+              <circle cx="212" cy="96" r="1.2" />
+              <circle cx="136" cy="58" r="0.9" />
+            </g>
+
+            <!-- Crescent Moon -->
+            <circle cx="110" cy="58" r="28" fill="url(#moonAura)" />
+            <path d="M113 43 A12 12 0 1 0 123 63 A9.5 9.5 0 1 1 113 43 Z" fill="#FBE3A1" />
+
+            <!-- Left Wisteria Vines & Ferns -->
+            <g opacity="0.9">
+              <path d="M40 82 Q52 106 46 130" stroke="#A974C9" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5" fill="none" />
+              <path d="M52 74 Q64 98 58 122" stroke="#C594E0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 5" fill="none" />
+              <path d="M32 96 Q40 116 36 136" stroke="#8C59A8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5" fill="none" />
+              <!-- Ferns -->
+              <path d="M48 182 Q36 154 54 134" stroke="#4D7856" stroke-width="2" fill="none" />
+              <path d="M58 186 Q48 160 66 142" stroke="#5F8F67" stroke-width="1.8" fill="none" />
+            </g>
+
+            <!-- Right Graceful Weeping Willow Tree -->
+            <g>
+              <path d="M214 202 C208 172, 224 146, 206 116 C194 96, 174 88, 156 84" stroke="#291A30" stroke-width="7.5" fill="none" stroke-linecap="round" />
+              <path d="M206 116 C218 102, 232 98, 244 104" stroke="#291A30" stroke-width="4.5" fill="none" stroke-linecap="round" />
+              <!-- Drooping willow strands with soft blossoms -->
+              <g stroke="#5B7857" stroke-width="1.3" opacity="0.82" fill="none">
+                <path d="M168 86 Q162 114 158 138" />
+                <path d="M180 90 Q176 122 174 148" />
+                <path d="M192 94 Q190 128 188 156" />
+                <path d="M206 98 Q208 130 205 160" />
+                <path d="M220 100 Q225 132 222 158" />
+                <path d="M234 104 Q240 130 236 152" />
+              </g>
+              <!-- Tiny pink blossom dots on willow -->
+              <g fill="#F0A5C0" opacity="0.85">
+                <circle cx="174" cy="116" r="1.8" />
+                <circle cx="190" cy="126" r="1.6" />
+                <circle cx="207" cy="118" r="1.9" />
+                <circle cx="222" cy="134" r="1.7" />
+                <circle cx="162" cy="108" r="1.5" />
+              </g>
+            </g>
+
+            <!-- Crimson Butterfly Faint Light Trails -->
+            <path d="M68 104 Q88 90 106 96" stroke="url(#redLightTrail)" stroke-width="1.3" fill="none" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <path d="M224 148 Q208 140 194 148" stroke="url(#redLightTrail)" stroke-width="1.1" fill="none" stroke-dasharray="2 2.5" opacity="0.7" />
+
+            <!-- ===================================================
+                 ORNATE 2-TIER PALACE-STYLE KOREAN HANOK PAVILION
+                 =================================================== -->
+            <g transform="translate(58, 78)">
+              <!-- Upper Tier (2nd Story) Curved Palace Roof -->
+              <path d="M26 32 Q58 26 82 6 Q106 26 138 32 L130 38 Q104 33 82 18 Q60 33 34 38 Z" fill="#1F1828" stroke="#6B5B7B" stroke-width="0.9" />
+              <!-- Upper Roof Moss -->
+              <path d="M48 26 Q64 21 77 12" stroke="#688A54" stroke-width="2.4" stroke-linecap="round" opacity="0.82" fill="none" />
+              <path d="M90 15 Q106 24 120 28" stroke="#5C7D4A" stroke-width="2.2" stroke-linecap="round" opacity="0.78" fill="none" />
+              <!-- Upper Dancheong Eaves Band (Red/Teal/Gold) -->
+              <rect x="44" y="37" width="76" height="4" fill="#8C2634" />
+              <line x1="44" y1="39" x2="120" y2="39" stroke="#3F857E" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- Upper Story Walls & Glowing Lattice Windows -->
+              <rect x="48" y="41" width="68" height="20" fill="#1A1222" stroke="#4D3A5E" stroke-width="0.8" />
+              <!-- Royal Plaque (현판) -->
+              <rect x="72" y="43" width="20" height="7" rx="1" fill="#2A1624" stroke="#E8C67A" stroke-width="0.7" />
+              <line x1="76" y1="46.5" x2="88" y2="46.5" stroke="#E8C67A" stroke-width="0.9" stroke-dasharray="2 1.5" />
+              <!-- Upper Warm Windows -->
+              <g class="palace-glow">
+                <rect x="54" y="47" width="13" height="10" fill="#F6CF75" />
+                <rect x="97" y="47" width="13" height="10" fill="#F6CF75" />
+                <path d="M60.5 47 V57 M54 52 H67 M103.5 47 V57 M97 52 H110" stroke="#6E391B" stroke-width="0.7" />
+              </g>
+
+              <!-- Lower Tier (Main 1st Story) Grand Curved Palace Roof -->
+              <path d="M4 72 Q46 64 82 48 Q118 64 160 72 L151 79 Q116 73 82 60 Q48 73 13 79 Z" fill="#1D1626" stroke="#756585" stroke-width="1" />
+              <!-- Lower Roof Rich Moss -->
+              <path d="M24 68 Q48 63 66 56" stroke="#6E9458" stroke-width="2.8" stroke-linecap="round" opacity="0.85" fill="none" />
+              <path d="M98 57 Q122 65 142 69" stroke="#5E824B" stroke-width="2.6" stroke-linecap="round" opacity="0.8" fill="none" />
+              <!-- Lower Dancheong Ornate Eaves -->
+              <rect x="20" y="78" width="124" height="5" fill="#992838" />
+              <line x1="20" y1="80.5" x2="144" y2="80.5" stroke="#48998F" stroke-width="1.6" stroke-dasharray="5 3" />
+              <line x1="20" y1="82.5" x2="144" y2="82.5" stroke="#E8C67A" stroke-width="0.7" />
+
+              <!-- Main Pavilion Body & Pillars -->
+              <rect x="24" y="83" width="116" height="44" fill="#171020" stroke="#4F3B5E" stroke-width="0.9" />
+              <!-- Red Lacquered Pillars -->
+              <rect x="24" y="83" width="4" height="44" fill="#7D2330" />
+              <rect x="52" y="83" width="3.5" height="44" fill="#7D2330" />
+              <rect x="108.5" y="83" width="3.5" height="44" fill="#7D2330" />
+              <rect x="136" y="83" width="4" height="44" fill="#7D2330" />
+
+              <!-- Glowing Colorful Floral Lattice Doors (꽃살문) -->
+              <g class="palace-glow">
+                <!-- Left Window -->
+                <rect x="31" y="91" width="17" height="27" rx="1" fill="url(#doorRainbow2)" />
+                <path d="M39.5 91 V118 M31 98 H48 M31 105 H48 M31 112 H48" stroke="#5E2D16" stroke-width="0.85" />
+
+                <!-- Center Ornate 4-Panel Floral Doors -->
+                <rect x="58" y="89" width="10" height="35" fill="url(#doorTeal)" stroke="#E8C67A" stroke-width="0.6" />
+                <circle cx="63" cy="103" r="3" fill="#FF758F" />
+                <circle cx="63" cy="113" r="2.2" fill="#FFE082" />
+
+                <rect x="69" y="88" width="12" height="36" fill="url(#doorRainbow1)" stroke="#5E2D16" stroke-width="0.7" />
+                <rect x="83" y="88" width="12" height="36" fill="url(#doorRainbow1)" stroke="#5E2D16" stroke-width="0.7" />
+                <path d="M75 88 V124 M89 88 V124 M69 96 H95 M69 104 H95 M69 112 H95 M69 120 H95" stroke="#6E3019" stroke-width="0.8" />
+                <circle cx="75" cy="100" r="2.5" fill="#FFF3B0" />
+                <circle cx="89" cy="100" r="2.5" fill="#FFF3B0" />
+
+                <rect x="96" y="89" width="10" height="35" fill="url(#doorTeal)" stroke="#E8C67A" stroke-width="0.6" />
+                <circle cx="101" cy="103" r="3" fill="#FF758F" />
+                <circle cx="101" cy="113" r="2.2" fill="#FFE082" />
+
+                <!-- Right Window -->
+                <rect x="116" y="91" width="17" height="27" rx="1" fill="url(#doorRainbow2)" />
+                <path d="M124.5 91 V118 M116 98 H133 M116 105 H133 M116 112 H133" stroke="#5E2D16" stroke-width="0.85" />
+
+                <!-- Hanging Warm Palace Lanterns (청사초롱 / 등불) -->
+                <g>
+                  <line x1="20" y1="79" x2="20" y2="87" stroke="#E8C67A" stroke-width="0.8" />
+                  <ellipse cx="20" cy="91" rx="4" ry="5.5" fill="#FFE494" stroke="#C86D3B" stroke-width="0.7" />
+                  <line x1="144" y1="79" x2="144" y2="87" stroke="#E8C67A" stroke-width="0.8" />
+                  <ellipse cx="144" cy="91" rx="4" ry="5.5" fill="#FFE494" stroke="#C86D3B" stroke-width="0.7" />
+                </g>
+              </g>
+
+              <!-- Stone Foundation & Steps -->
+              <rect x="18" y="126" width="128" height="6" rx="1.5" fill="#2E2238" stroke="#5C4A6B" stroke-width="0.7" />
+              <rect x="68" y="131" width="28" height="4" rx="1" fill="#463754" />
+              <rect x="64" y="135" width="36" height="4" rx="1" fill="#3B2E47" />
+            </g>
+
+            <!-- Tranquil Stone-rimmed Lotus Pond -->
+            <g>
+              <ellipse cx="142" cy="232" rx="54" ry="15" fill="url(#pondWater)" stroke="rgba(232,198,122,0.3)" stroke-width="0.9" />
+              <ellipse cx="142" cy="232" rx="34" ry="7" fill="none" stroke="rgba(255,232,168,0.28)" stroke-width="0.7" />
+              <g fill="#4E4359" stroke="#241C2B" stroke-width="0.6">
+                <ellipse cx="94" cy="235" rx="6" ry="3.5" />
+                <ellipse cx="106" cy="242" rx="7" ry="4" />
+                <ellipse cx="122" cy="246" rx="8" ry="4" />
+                <ellipse cx="142" cy="248" rx="8.5" ry="4" />
+                <ellipse cx="162" cy="246" rx="8" ry="4" />
+                <ellipse cx="178" cy="242" rx="7" ry="4" />
+                <ellipse cx="190" cy="235" rx="6" ry="3.5" />
+              </g>
+              <ellipse cx="124" cy="230" rx="6" ry="2.2" fill="#4B7A54" />
+              <path d="M124 229 C121 224, 119 226, 122 230 C125 231, 129 226, 124 229 Z" fill="#F5A3BE" />
+              <ellipse cx="158" cy="228" rx="7" ry="2.5" fill="#52855C" />
+              <path d="M158 227 C154 221, 152 224, 156 228 C160 229, 164 223, 158 227 Z" fill="#FFB8CF" />
+              <circle cx="141" cy="236" r="2.8" fill="#F29BB8" />
+            </g>
+
+            <!-- Blooming Pastel Pink & Deep Crimson Flowers around Garden -->
+            <g opacity="0.92">
+              <circle cx="62" cy="204" r="5" fill="#F0A5C0" />
+              <circle cx="74" cy="212" r="4.5" fill="#D92B4B" />
+              <circle cx="86" cy="216" r="5.5" fill="#B81D3B" />
+              <circle cx="52" cy="196" r="4" fill="#F7C1D4" />
+              <circle cx="204" cy="212" r="5" fill="#D92B4B" />
+              <circle cx="216" cy="204" r="4.5" fill="#F0A5C0" />
+              <circle cx="192" cy="218" r="4" fill="#E892B2" />
+            </g>
+
+            <!-- Soft Lavender Mist at Bottom -->
+            <path d="M0 202 Q70 186 140 202 T280 196 L280 280 L0 280 Z" fill="url(#plumMist)" opacity="0.72" />
+          </svg>
+
+          <!-- Animated Ambient Mist Layers (shown for default SVG) -->
+          <div id="orb-mist-1" class="mist-layer absolute bottom-0 inset-x-0 h-24 pointer-events-none z-15"
+               style="background: radial-gradient(ellipse at 32% 85%, rgba(132, 76, 160, 0.5) 0%, transparent 65%), radial-gradient(ellipse at 72% 90%, rgba(74, 35, 90, 0.48) 0%, transparent 60%); filter: blur(10px);">
+          </div>
+          <div id="orb-mist-2" class="mist-layer-2 absolute bottom-2 inset-x-0 h-20 pointer-events-none z-15"
+               style="background: radial-gradient(ellipse at 55% 80%, rgba(176, 118, 198, 0.28) 0%, transparent 65%); filter: blur(12px);">
+          </div>
+
+          <!-- Floating Fireflies inside Orb -->
+          <span class="firefly z-20" style="top: 34%; left: 25%; --dur: 4.4s; --delay: 0s;"></span>
+          <span class="firefly z-20" style="top: 48%; left: 78%; --dur: 5.8s; --delay: 1.1s;"></span>
+          <span class="firefly z-20" style="top: 66%; left: 30%; --dur: 5s; --delay: 2s;"></span>
+          <span class="firefly z-20" style="top: 28%; left: 68%; --dur: 5.5s; --delay: 0.6s;"></span>
+          <span class="firefly z-20" style="top: 76%; left: 65%; --dur: 4.7s; --delay: 1.6s;"></span>
+
+          <!-- Fluttering Crimson Butterfly 1 -->
+          <div class="butterfly-1 absolute z-20 pointer-events-none" style="top: 28%; left: 23%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" class="butterfly-wings" style="filter: drop-shadow(0 0 6px #FF4567);">
+              <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" />
+              <path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#D92B4B" />
+            </svg>
+          </div>
+
+          <!-- Fluttering Crimson Butterfly 2 -->
+          <div class="butterfly-2 absolute z-20 pointer-events-none" style="top: 48%; right: 16%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="butterfly-wings" style="filter: drop-shadow(0 0 5px #FF4567);">
+              <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" />
+              <path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#D92B4B" />
+            </svg>
+          </div>
+
+          <!-- Seamless Glass Vignette & Highlight Overlay -->
+          <div class="terrarium-glass-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Custom Photo / Video Loader Controls -->
+      <div class="mb-6 flex flex-col items-center gap-2.5 w-full">
+        <input id="custom-media-input" type="file" accept="image/*,video/*" class="hidden" onchange="handleCustomMediaUpload(event)" />
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onclick="document.getElementById('custom-media-input').click()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold/35 bg-obsidianLight/80 backdrop-blur-md text-[11px] sm:text-xs text-gold/95 hover:border-gold hover:bg-plum/45 transition-all shadow-md"
+          >
+            <span>✨ 내 테라리움 사진 / 영상 불러오기</span>
+          </button>
+
+          <!-- Reset button (only visible when custom media is loaded) -->
+          <button
+            id="reset-media-btn"
+            type="button"
+            onclick="resetCustomMedia()"
+            class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-full border border-muted/30 bg-obsidianLight/75 text-[11px] text-muted hover:text-hanji hover:border-hanji/50 transition-all"
+          >
+            <span>기본 이미지로</span>
+          </button>
+        </div>
+
+        <!-- Display Mode Toggle (only visible when custom media is loaded) -->
+        <div id="media-mode-toggle" class="hidden inline-flex items-center p-1 rounded-full border border-gold/25 bg-obsidianLight/85 backdrop-blur-md text-[11px]">
+          <button
+            id="mode-orb-btn"
+            type="button"
+            onclick="setMediaDisplayMode('orb')"
+            class="px-3 py-1 rounded-full bg-plumLight/70 text-gold transition-all"
+          >
+            원형 구슬
+          </button>
+          <button
+            id="mode-full-btn"
+            type="button"
+            onclick="setMediaDisplayMode('fullscreen')"
+            class="px-3 py-1 rounded-full text-muted hover:text-hanji transition-all"
+          >
+            전체 배경
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand Logo: Lurium with glowing crimson butterfly delicately perched above 'i' -->
+      <div class="relative inline-flex items-baseline justify-center mb-1">
+        <span class="font-brand text-5xl sm:text-6xl tracking-[0.16em] text-hanji font-normal select-none drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]">
+          Lurium
+        </span>
+        <!-- Tiny glowing crimson butterfly perched above the 'i' -->
+        <svg width="17" height="17" viewBox="0 0 24 24" class="absolute -top-1.5 right-[27.5%] rotate-12 pointer-events-none" style="filter: drop-shadow(0 0 7px rgba(255, 69, 103, 0.9));">
+          <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" />
+          <path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#D92B4B" />
+        </svg>
+      </div>
+
+      <p class="font-serifkr text-base sm:text-lg tracking-[0.36em] text-gold/95 mb-2.5 drop-shadow">루 리 움</p>
+      <p class="text-xs sm:text-sm text-hanji/80 tracking-wider mb-7 leading-relaxed drop-shadow">
+        붉은 나비가 인도하는 이승과 저승의 경계
+      </p>
+
+      <!-- Enter Platform Button (Smooth Gold Shimmer Fill on Hover/Touch/Click) -->
+      <button
+        id="enter-site-btn"
+        type="button"
+        class="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-gold/65 bg-plum/60 backdrop-blur-md text-hanji text-sm sm:text-base tracking-[0.12em] focus:outline-none focus:ring-2 focus:ring-gold/50"
+      >
+        <span class="relative z-10">루리움으로 들어가기</span>
+        <svg class="relative z-10 w-4 h-4 text-gold transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+
+      <p class="mt-4 text-[11px] text-muted/75 tracking-widest drop-shadow">
+        유리벽 너머, 밤비가 닿지 않는 작은 누각
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. STICKY GLASSMORPHISM HEADER & 6 NAVIGATION ROOMS
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b border-gold/15" style="background-color: rgba(14, 11, 20, 0.86); backdrop-filter: blur(16px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 md:py-0 md:h-20 gap-2 md:gap-0">
+
+        <!-- Left: Logo (clicks return to intro or top) & Intro Entrance -->
+        <div class="flex items-center justify-between md:justify-start gap-4">
+          <button type="button" onclick="replayIntro()" title="유리구슬 인트로로 돌아가기" class="group relative inline-flex items-center gap-2.5 text-left focus:outline-none">
+            <div class="relative flex items-baseline">
+              <span class="font-brand text-2xl sm:text-3xl tracking-[0.14em] text-hanji group-hover:text-gold transition-colors">Lurium</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" class="absolute -top-0.5 right-[25%] rotate-12" style="filter: drop-shadow(0 0 4px #FF4567);">
+                <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" />
+              </svg>
+            </div>
+            <span class="text-[11px] tracking-[0.22em] text-gold/80 border-l border-gold/25 pl-2.5">루리움</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="replayIntro()"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-plumLight/50 bg-plum/30 text-[11px] text-muted hover:text-gold hover:border-gold/45 transition-colors"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-crimsonGlow animate-pulse"></span>
+            <span>온실 입구</span>
+          </button>
+        </div>
+
+        <!-- Right: 6 Rooms Navigation with Helper Subtitles -->
+        <nav aria-label="주 메뉴" class="flex items-center justify-between md:justify-end gap-1 sm:gap-2 md:gap-4 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+          <button type="button" data-nav="stories" onclick="navigateTo('stories')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">적연서원</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">이야기</span>
+          </button>
+
+          <button type="button" data-nav="library" onclick="navigateTo('library')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">달별서</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">내 서재</span>
+          </button>
+
+          <button type="button" data-nav="pass" onclick="navigateTo('pass')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">도피안</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">프리패스</span>
+          </button>
+
+          <button type="button" data-nav="notices" onclick="navigateTo('notices')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">연서각</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">소식</span>
+          </button>
+
+          <button type="button" data-nav="guestbook" onclick="navigateTo('guestbook')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">몽화루</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">흔적</span>
+          </button>
+
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn group flex flex-col items-center px-2.5 py-1.5 rounded-xl transition-all shrink-0">
+            <span class="nav-title text-sm sm:text-[15px] tracking-wide transition-colors">루리움 안내</span>
+            <span class="nav-sub text-[10px] tracking-wider text-muted/75 mt-0.5">소개</span>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. MAIN PLATFORM CONTENT VIEWS
+       ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-24 min-h-[75vh]">
+
+    <!-- -------------------------------------------------------------------
+         ROOM 1: 적연서원 (이야기 — Main Dark Gallery)
+         ------------------------------------------------------------------- -->
+    <section id="view-stories" class="app-view view-animate">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 text-xs tracking-[0.25em] text-gold/85 mb-3">
+          <span class="w-5 h-px bg-gold/40"></span>
+          <span>적연서원 · 赤緣書院</span>
+          <span class="w-5 h-px bg-gold/40"></span>
+        </div>
+        <h1 class="font-serifkr text-xl sm:text-2xl md:text-[26px] font-normal text-hanji leading-relaxed tracking-wide">
+          “바깥의 밤비가 닿지 않는 유리 온실,<br class="sm:hidden" /> 비밀스러운 기억이 잠든 곳.”
+        </h1>
+        <p class="mt-3 text-xs sm:text-sm text-muted leading-relaxed">
+          모든 이야기는 1~3화 무료로 열려 있습니다.<br />
+          붉은 나비를 따라 이야기의 안쪽으로 걸어 들어오세요.
+        </p>
+      </div>
+
+      <!-- Real-time Story Search Bar -->
+      <div class="max-w-md mx-auto mb-5 relative">
+        <svg class="w-4 h-4 text-gold/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="story-search-input"
+          type="text"
+          oninput="handleStorySearch(this.value)"
+          placeholder="작품 제목, 키워드, 장르로 검색해 보세요..."
+          class="w-full pl-11 pr-10 py-2.5 rounded-full bg-obsidianLight/85 border border-gold/25 text-xs sm:text-sm text-hanji placeholder:text-muted/55 focus:outline-none focus:border-gold/65 transition-colors"
+        />
+        <button
+          id="story-search-clear"
+          type="button"
+          onclick="clearStorySearch()"
+          aria-label="검색어 지우기"
+          class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-gold transition-colors px-1"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Genre Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-9" id="story-filters">
+        <button type="button" data-filter="전체" onclick="filterStories('전체')" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all">전체</button>
+        <button type="button" data-filter="이승·저승" onclick="filterStories('이승·저승')" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all">이승·저승</button>
+        <button type="button" data-filter="애증·집착" onclick="filterStories('애증·집착')" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all">애증·집착</button>
+        <button type="button" data-filter="환상·기담" onclick="filterStories('환상·기담')" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all">환상·기담</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="stories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         ROOM 2: 달별서 (내 서재 — Personal Bookshelf)
+         ------------------------------------------------------------------- -->
+    <section id="view-library" class="app-view hidden view-animate">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-gold/15 pb-5 mb-7 gap-4">
+          <div>
+            <p class="text-xs tracking-[0.25em] text-gold/80 mb-1.5">달별서 · 내 서재</p>
+            <h2 class="font-serifkr text-2xl sm:text-3xl text-hanji font-normal">초승달 아래 보관된 나의 서재</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-plumLight/60 bg-plum/35 text-xs text-hanji/85">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span id="library-status-text">소장 중인 기록 1편</span>
+          </div>
+        </div>
+
+        <!-- Library Sub-Tabs: 소장·최근 본 작품 / 찜한 작품 -->
+        <div class="flex items-center gap-2 mb-6">
+          <button type="button" id="lib-tab-owned" onclick="switchLibraryTab('owned')" class="px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 bg-plum/45 text-gold transition-all">
+            소장 · 최근 읽은 이야기
+          </button>
+          <button type="button" id="lib-tab-bookmarks" onclick="switchLibraryTab('bookmarks')" class="px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/15 bg-obsidianLight/60 text-muted hover:text-hanji transition-all">
+            찜해둔 이야기 (<span id="bookmark-count">1</span>)
+          </button>
+        </div>
+
+        <div id="library-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         ROOM 3: 도피안 (프리패스 — Pass Pricing)
+         ------------------------------------------------------------------- -->
+    <section id="view-pass" class="app-view hidden view-animate">
+      <div class="text-center max-w-2xl mx-auto mb-11">
+        <p class="text-xs tracking-[0.25em] text-gold/80 mb-2">도피안 · 到彼岸</p>
+        <h2 class="font-serifkr text-2xl sm:text-3xl text-hanji font-normal mb-3">유리 온실의 모든 문을 여는 열쇠</h2>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          복잡한 쿠키 충전 없이, 원하는 작품만 평생 소장하거나<br class="hidden sm:inline" />
+          루리움의 모든 서사를 자유롭게 탐험해 보세요.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 max-w-4xl mx-auto items-stretch">
+        <!-- Card 1: Single Ownership -->
+        <div class="flex flex-col justify-between rounded-2xl border border-gold/15 bg-obsidianLight/80 p-7 hover:border-gold/35 transition-all">
+          <div>
+            <span class="inline-block text-[11px] tracking-widest text-muted border border-plumLight/50 px-2.5 py-1 rounded-full mb-4">가볍게 한 편</span>
+            <h3 class="font-serifkr text-xl text-hanji mb-2">단건 소장</h3>
+            <p class="text-xs text-muted leading-relaxed mb-5">마음에 닿은 작품 한 편을 기간 제한 없이 달별서에 영구 소장합니다.</p>
+            <div class="space-y-2 mb-6 rounded-xl border border-gold/15 bg-obsidian/70 p-4">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs text-muted">단편</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-brand text-2xl text-gold">1,900 ~ 2,500</span>
+                  <span class="text-xs text-hanji/80">원</span>
+                </div>
+              </div>
+              <div class="border-t border-gold/10 pt-2 flex items-baseline justify-between gap-2">
+                <span class="text-xs text-muted">장편</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-brand text-2xl text-gold">4,900 ~ 5,900</span>
+                  <span class="text-xs text-hanji/80">원</span>
+                </div>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-hanji/85 mb-8">
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 선택한 작품 완결까지 영구 소장</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 다크 / 한지 모드 웹뷰어 지원</li>
+              <li class="flex items-center gap-2.5"><span class="text-gold">✦</span> 달별서(내 서재) 자동 이어보기</li>
+            </ul>
+          </div>
+          <button type="button" onclick="navigateTo('stories')" class="w-full py-3 rounded-xl border border-gold/35 text-sm text-hanji hover:bg-gold/10 hover:border-gold transition-all">
+            적연서원에서 작품 고르기
+          </button>
+        </div>
+
+        <!-- Card 2: Monthly All-Access Pass (Recommended) -->
+        <div class="relative flex flex-col justify-between rounded-2xl border border-gold/65 bg-gradient-to-b from-plum/60 via-obsidianLight/95 to-obsidianLight p-7 shadow-[0_0_38px_rgba(74,35,90,0.45)]">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian text-[11px] font-bold tracking-[0.18em] shadow-md whitespace-nowrap">
+            추천 · BEST
+          </div>
+          <div>
+            <span class="inline-block text-[11px] tracking-widest text-gold border border-gold/35 bg-gold/10 px-2.5 py-1 rounded-full mb-4 mt-1">전 작품 무제한</span>
+            <h3 class="font-serifkr text-xl text-hanji mb-2">월간 자유이용권 (30일)</h3>
+            <p class="text-xs text-muted leading-relaxed mb-6">루리움에 잠든 이야기들을 30일간 제한 없이 편안하게 열람합니다.</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="font-brand text-4xl text-gold">14,900</span>
+              <span class="text-sm text-hanji/80">원</span>
+              <span class="text-xs text-muted">/ 30일</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-hanji/90 mb-5">
+              <li class="flex items-center gap-2.5"><span class="text-crimsonGlow">✦</span> 루리움 전 작품 100% 무제한 열람</li>
+              <li class="flex items-center gap-2.5"><span class="text-crimsonGlow">✦</span> 자동 결제 없는 깔끔한 1회성 이용권</li>
+              <li class="flex items-center gap-2.5"><span class="text-crimsonGlow">✦</span> 카카오페이 · 네이버페이 간편결제</li>
+            </ul>
+            <p class="text-[11px] sm:text-xs text-muted/85 leading-relaxed rounded-xl border border-gold/15 bg-obsidian/65 px-3.5 py-2.5 mb-7">
+              ※ 최신 신작은 단권 결제로 먼저 만나보실 수 있으며, 자유이용권 대상에서 제외됩니다.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openCheckoutModal({ type: 'pass', title: '월간 자유이용권 (30일)', price: 14900, desc: '루리움 기존 전 작품 30일 무제한 열람 (최신 신작 제외)' })"
+            class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-semibold text-sm tracking-wide hover:bg-[#f2d694] transition-all shadow-[0_0_22px_rgba(232,198,122,0.32)]"
+          >
+            월간 자유이용권 결제하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         ROOM 4: 연서각 (소식 — YouTube Community-style Author Notices)
+         ------------------------------------------------------------------- -->
+    <section id="view-notices" class="app-view hidden view-animate">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-9">
+          <p class="text-xs tracking-[0.25em] text-gold/80 mb-2">연서각 · 緣書閣</p>
+          <h2 class="font-serifkr text-2xl sm:text-3xl text-hanji font-normal mb-2">유리 온실에서 전하는 안부</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            작가 이플의 신작 소식과 공지를 확인하고, 댓글로 자유롭게 이야기를 나누어 보세요.
+          </p>
+        </div>
+
+        <div id="notices-list" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         ROOM 5: 몽화루 (흔적 — Interactive Guestbook with Butterfly Reaction)
+         ------------------------------------------------------------------- -->
+    <section id="view-guestbook" class="app-view hidden view-animate">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-9">
+          <p class="text-xs tracking-[0.25em] text-gold/80 mb-2">몽화루 · 夢花樓</p>
+          <h2 class="font-serifkr text-2xl sm:text-3xl text-hanji font-normal mb-2">붉은 나비가 남긴 흔적</h2>
+          <p class="text-xs sm:text-sm text-muted">
+            유리 온실에 머물다 가신 독자님들의 감상이나 밤의 안부를 남겨주세요.
+          </p>
+        </div>
+
+        <!-- Guestbook Write Form -->
+        <form id="guestbook-form" onsubmit="submitGuestbook(event)" class="rounded-2xl border border-gold/20 bg-obsidianLight/85 p-5 sm:p-6 mb-9 shadow-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div class="sm:col-span-1">
+              <label for="gb-name" class="block text-xs text-muted mb-1.5">머무는 이름 (닉네임)</label>
+              <input
+                id="gb-name"
+                type="text"
+                maxlength="20"
+                required
+                placeholder="예: 밤비 내리는 창가"
+                class="w-full rounded-xl bg-obsidian border border-plumLight/50 px-3.5 py-2.5 text-sm text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/65 transition-colors"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="gb-msg" class="block text-xs text-muted mb-1.5">남길 이야기</label>
+              <input
+                id="gb-msg"
+                type="text"
+                maxlength="220"
+                required
+                placeholder="작품을 읽고 남은 여운이나 한 줄 기록을 적어주세요."
+                class="w-full rounded-xl bg-obsidian border border-plumLight/50 px-3.5 py-2.5 text-sm text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/65 transition-colors"
+              />
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] text-muted/70 leading-snug">작성한 글은 이 브라우저에 안전하게 보관됩니다.</span>
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimsonGlow text-hanji text-xs sm:text-sm tracking-wide transition-all shadow-[0_0_18px_rgba(217,43,75,0.38)] whitespace-nowrap shrink-0">
+              <svg width="15" height="15" viewBox="0 0 24 24" class="inline-block shrink-0" style="filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));">
+                <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FFE6EC" />
+                <path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#FF9EB0" />
+              </svg>
+              <span>흔적 남기기</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Guestbook Entries List -->
+        <div id="guestbook-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         ROOM 6: 루리움 안내 (소개 — Worldbuilding, Imprint & Policy)
+         ------------------------------------------------------------------- -->
+    <section id="view-about" class="app-view hidden view-animate">
+      <div class="max-w-3xl mx-auto">
+        <!-- Worldbuilding Story Card -->
+        <div class="rounded-2xl border border-gold/25 bg-gradient-to-b from-plum/40 to-obsidianLight/90 p-7 sm:p-10 mb-9 text-center">
+          <p class="font-brand text-3xl sm:text-4xl tracking-[0.18em] text-gold mb-2">Lurium</p>
+          <p class="text-xs tracking-[0.28em] text-muted mb-7">누각 루(樓) · 작은 세계 리움(-rium)</p>
+
+          <div class="space-y-4 text-sm sm:text-[15px] text-hanji/90 leading-loose text-left sm:text-center max-w-xl mx-auto">
+            <p>
+              <strong class="text-gold font-normal">루리움(Lurium)</strong>은 칠흑같은 밤비가 쏟아지는 바깥 세상으로부터 보호 받는 눈부신 유리 온실 속, 노란 불빛이 꺼지지 않는 비밀스러운 한옥 누각을 뜻합니다.
+            </p>
+            <p>
+              이승과 저승의 경계에 머무는 영혼들,<br />
+              사랑과 집착 사이에서 위태롭게 흔들리는 관계들,<br />
+              그리고 현실에는 존재하지 않지만 오래도록 잔상이 남는 이야기들을 이곳에 고이 채집해 두었습니다.
+            </p>
+            <p class="text-muted text-xs sm:text-sm pt-2">
+              유리벽 너머로 날아드는 <span class="text-crimsonGlow">붉은 나비</span>를 따라 들어오셨다면,<br />
+              잠시 바깥의 소음을 잊고 당신만의 밤을 읽어 내려가시길 바랍니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Terms, Refund & Imprint FAQ Accordion -->
+        <div class="mb-8">
+          <h3 class="font-serifkr text-lg text-gold/90 mb-4 tracking-wide">이용 안내 · 저작권 및 환불 규정</h3>
+          <div class="space-y-3" id="faq-accordion">
+            <div class="rounded-xl border border-gold/15 bg-obsidianLight/80 overflow-hidden">
+              <button type="button" onclick="toggleFaq(0)" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm sm:text-[15px] text-hanji hover:text-gold transition-colors">
+                <span>1. 열람 및 소장 안내 — 회원가입 없이도 읽을 수 있나요?</span>
+                <span class="faq-icon text-gold text-lg leading-none">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-gold/10 pt-3">
+                모든 작품의 <strong class="text-hanji font-normal">1~3화 무료 분량</strong>은 로그인 없이 누구나 감상하실 수 있습니다.
+                4화 이후의 이야기는 카카오 1초 로그인 후 단건 소장 또는 자유이용권으로 열람 가능하며, 구매하신 작품은 <strong class="text-hanji font-normal">달별서(내 서재)</strong>에 안전하게 보관됩니다.
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-gold/15 bg-obsidianLight/80 overflow-hidden">
+              <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm sm:text-[15px] text-hanji hover:text-gold transition-colors">
+                <span>2. 결제 및 환불 정책 안내</span>
+                <span class="faq-icon text-gold text-lg leading-none">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-gold/10 pt-3">
+                카카오페이, 네이버페이, 국내 신용·체크카드 간편결제를 지원합니다.
+                디지털 콘텐츠 특성상 유료 회차(4화 이상)를 열람하지 않으신 상태에서 결제일로부터 7일 이내에
+                오른쪽 아래 <strong class="text-hanji font-normal">[결제·이용 문의]</strong>로 요청해 주시면 전액 환불해 드립니다.
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-gold/15 bg-obsidianLight/80 overflow-hidden">
+              <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm sm:text-[15px] text-hanji hover:text-gold transition-colors">
+                <span>3. 저작권 및 출판사 정보 (Imprint)</span>
+                <span class="faq-icon text-gold text-lg leading-none">+</span>
+              </button>
+              <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-gold/10 pt-3">
+                루리움(Lurium)에 게시된 모든 소설 원고, 세계관 설정, 아트워크의 저작권은 루리움 독립 출판사에 있습니다.
+                무단 복제·배포·캡처 및 2차 가공을 금합니다. (정식 오픈 시 사업자등록번호 및 통신판매업 신고번호가 이곳과 하단 푸터에 표기됩니다.)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       4. INTERACTIVE NOVEL VIEWER MODAL (웹뷰어 — Default Dark Mode)
+       ===================================================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-40 hidden overflow-y-auto reader-surface reader-dark">
+    <!-- Top Reader Toolbar -->
+    <div id="reader-topbar" class="sticky top-0 z-10 border-b border-gold/15 backdrop-blur-md transition-colors duration-300" style="background-color: rgba(14, 11, 20, 0.94);">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <!-- Back & Novel Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="closeReader()" class="p-2 -ml-2 rounded-lg hover:bg-gold/10 transition-colors" aria-label="뷰어 닫기">
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+          </button>
+          <div class="truncate">
+            <h3 id="reader-novel-title" class="font-serifkr text-sm sm:text-base font-medium truncate">작품 제목</h3>
+            <p id="reader-chapter-label" class="text-[11px] opacity-70">1화 · 무료 공개</p>
+          </div>
+        </div>
+
+        <!-- Toolbar Controls: Bookmark, Font Size, Theme Toggle -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="reader-bookmark-btn" onclick="toggleCurrentReaderBookmark()" class="p-2 rounded-lg border border-current/20 text-xs hover:border-gold transition-colors" title="달별서에 찜하기" aria-label="찜하기">
+            ♡
+          </button>
+          <button type="button" onclick="adjustFontSize(-1)" class="px-2.5 py-1.5 rounded-lg border border-current/20 text-xs hover:border-gold transition-colors" title="글자 작게">가-</button>
+          <button type="button" onclick="adjustFontSize(1)" class="px-2.5 py-1.5 rounded-lg border border-current/20 text-xs hover:border-gold transition-colors" title="글자 크게">가+</button>
+          <button type="button" id="reader-theme-btn" onclick="toggleReaderTheme()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold/45 text-xs transition-colors hover:bg-gold/10">
+            <span id="reader-theme-icon">☀</span>
+            <span id="reader-theme-text">한지 모드</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Episode Selector Strip -->
+      <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="reader-chapter-tabs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Prose Area -->
+    <article class="max-w-2xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="mb-8 text-center">
+        <p id="reader-ep-subtitle" class="text-xs tracking-[0.22em] text-gold mb-2">제 1 화</p>
+        <h2 id="reader-ep-title" class="font-serifkr text-xl sm:text-2xl font-normal">회차 소제목</h2>
+      </div>
+
+      <div id="reader-prose" class="space-y-6 leading-[2.08] tracking-[0.01em] transition-all duration-200" style="font-size: 16px;">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Next Chapter or Paywall Card -->
+      <div id="reader-footer-area" class="mt-14 pt-8 border-t border-gold/20">
+        <!-- Populated by JS -->
+      </div>
+    </article>
+  </div>
+
+  <!-- =====================================================================
+       5. KAKAOPAY / NAVERPAY MOCKUP CHECKOUT MODAL
+       ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl border border-gold/35 bg-obsidianLight p-6 sm:p-7 shadow-2xl relative">
+      <button type="button" onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-1.5 text-muted hover:text-gold transition-colors" aria-label="결제 창 닫기">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-[11px] tracking-[0.22em] text-gold/85 mb-1">LURIUM CHECKOUT</p>
+      <h3 class="font-serifkr text-xl text-hanji mb-4">간편결제 시안 체험</h3>
+
+      <!-- Order Summary -->
+      <div class="rounded-xl border border-gold/20 bg-obsidian/80 p-4 mb-5">
+        <p id="checkout-item-title" class="text-sm sm:text-base text-hanji font-medium">상품명</p>
+        <p id="checkout-item-desc" class="text-xs text-muted mt-1">상품 설명</p>
+        <div class="mt-3 pt-3 border-t border-gold/15 flex items-baseline justify-between">
+          <span class="text-xs text-muted">최종 결제 금액</span>
+          <span id="checkout-item-price" class="font-brand text-2xl text-gold">14,900원</span>
+        </div>
+      </div>
+
+      <!-- Payment Method Buttons -->
+      <p class="text-xs text-muted mb-2.5">결제 수단을 선택해 주세요 (데모 체험)</p>
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          onclick="completeCheckoutDemo('카카오페이')"
+          class="w-full py-3.5 rounded-xl bg-[#FEE500] hover:bg-[#f2da00] text-[#191919] font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md"
+        >
+          <span>카카오페이로 1초 결제</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="completeCheckoutDemo('네이버페이')"
+          class="w-full py-3.5 rounded-xl bg-[#03C75A] hover:bg-[#02b351] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md"
+        >
+          <span>네이버페이로 간편결제</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="completeCheckoutDemo('신용/체크카드')"
+          class="w-full py-3 rounded-xl border border-gold/35 bg-plum/30 hover:bg-plum/50 text-hanji text-sm transition-all"
+        >
+          신용 · 체크카드 결제
+        </button>
+      </div>
+
+      <p class="mt-4 text-[11px] text-center text-muted/65">
+        * 실제 결제가 일어나지 않는 프로토타입 시안입니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. SUBTLE FLOATING INQUIRY BUTTON & MODAL + MINIMAL FOOTER
+       ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-30 group flex items-center">
+    <span class="mr-2.5 px-3 py-1.5 rounded-full bg-obsidianLight/95 border border-gold/30 text-[11px] text-hanji tracking-wide opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shadow-lg hidden sm:inline-block">
+      결제·이용 문의
+    </span>
+    <button
+      type="button"
+      onclick="openInquiryModal()"
+      aria-label="결제 및 이용 문의"
+      class="w-12 h-12 rounded-full bg-obsidianLight/95 border border-gold/45 text-gold flex items-center justify-center shadow-[0_6px_24px_rgba(0,0,0,0.8)] hover:border-gold hover:bg-plum/50 hover:scale-105 transition-all duration-300"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- 1:1 Inquiry / Payment Error Report Modal -->
+  <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl border border-gold/30 bg-obsidianLight p-6 sm:p-7 shadow-2xl relative">
+      <button type="button" onclick="closeInquiryModal()" class="absolute top-4 right-4 p-1.5 text-muted hover:text-gold transition-colors" aria-label="문의 창 닫기">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-[11px] tracking-[0.22em] text-gold/80 mb-1">LURIUM SUPPORT</p>
+      <h3 class="font-serifkr text-xl text-hanji mb-2">결제 및 이용 문의</h3>
+      <p class="text-xs text-muted mb-5 leading-relaxed">
+        결제 오류, 열람 권한 문제, 기타 궁금한 점이 있으시면 편하게 남겨주세요.
+      </p>
+
+      <button
+        type="button"
+        onclick="showToast('카카오톡 1:1 루리움 채널로 연결됩니다. (시안 데모)')"
+        class="w-full mb-5 py-3 rounded-xl bg-[#FEE500]/95 hover:bg-[#FEE500] text-[#191919] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3C6.48 3 2 6.48 2 10.77c0 2.74 1.82 5.15 4.56 6.53-.14.53-.92 3.39-.95 3.62 0 0-.02.16.08.22.1.06.22.01.22.01.29-.04 3.37-2.21 3.89-2.58.71.1 1.44.16 2.2.16 5.52 0 10-3.48 10-7.96C22 6.48 17.52 3 12 3z" />
+        </svg>
+        <span>1:1 카카오톡 문의하기</span>
+      </button>
+
+      <div class="relative flex items-center justify-center mb-5">
+        <div class="w-full border-t border-gold/15"></div>
+        <span class="px-3 text-[11px] text-muted bg-obsidianLight shrink-0">또는 오류·결제 문제 바로 제보</span>
+        <div class="w-full border-t border-gold/15"></div>
+      </div>
+
+      <form onsubmit="submitInquiry(event)" class="space-y-3">
+        <input
+          id="inq-contact"
+          type="text"
+          required
+          placeholder="답변 받으실 이메일 또는 연락처"
+          class="w-full rounded-xl bg-obsidian border border-plumLight/50 px-3.5 py-2.5 text-xs sm:text-sm text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/60"
+        />
+        <textarea
+          id="inq-detail"
+          rows="3"
+          required
+          placeholder="발생한 결제 오류나 이용 중 불편했던 내용을 적어주세요."
+          class="w-full rounded-xl bg-obsidian border border-plumLight/50 px-3.5 py-2.5 text-xs sm:text-sm text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/60 resize-none"
+        ></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl border border-gold/45 bg-plum/40 hover:bg-plum/65 text-hanji text-sm transition-colors">
+          문제 제보 접수하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-gold/10 bg-obsidian/90 py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted/75">
+      <div class="flex items-center gap-2.5">
+        <span class="font-brand text-base tracking-[0.14em] text-hanji/90">Lurium</span>
+        <span class="text-gold/40">·</span>
+        <span>루리움 독립 출판 플랫폼</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button type="button" onclick="openInquiryModal()" class="hover:text-gold transition-colors">결제 및 이용 문의</button>
+        <button type="button" onclick="navigateTo('about')" class="hover:text-gold transition-colors">이용약관 · 환불안내</button>
+        <button type="button" onclick="showToast('개인정보처리방침 페이지는 정식 오픈 시 연결됩니다.')" class="hover:text-gold transition-colors">개인정보처리방침</button>
+      </div>
+      <p class="text-[11px] text-muted/55">© 2026 Lurium. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full border border-gold/45 bg-obsidianLight/95 text-hanji text-xs sm:text-sm tracking-wide shadow-[0_10px_30px_rgba(0,0,0,0.88)] opacity-0 pointer-events-none transition-all duration-300 translate-y-3 max-w-[90vw] text-center inline-flex items-center justify-center gap-1.5">
+    알림 메시지
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Rain & Particle Canvas, Media Loader, SPA Views & Reader
+       ===================================================================== -->
+  <script>
+    /* Inline Glowing Crimson Butterfly SVG Helper (replaces all blue butterfly emojis) */
+    const CRIMSON_BUTTERFLY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" class="inline-block shrink-0 align-[-2px]" style="filter: drop-shadow(0 0 4px rgba(255, 69, 103, 0.85));"><path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" /><path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#D92B4B" /></svg>`;
+
+    /* ---------------------------------------------------------------------
+       1. Sample 6 Curated Novels (with lengthType: 단편/장편 & updated prices)
+       --------------------------------------------------------------------- */
+    const NOVELS = [
+      {
+        id: 'hongjeop',
+        title: '홍접야화 (紅蝶夜話)',
+        category: '이승·저승',
+        lengthType: '장편',
+        copy: '붉은 나비가 창가를 두드리는 밤, 잊힌 이름이 돌아온다.',
+        price: 4900,
+        totalEps: 18,
+        coverGradient: 'from-[#2F1126] via-[#170C1D] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <circle cx="100" cy="76" r="34" fill="rgba(232,198,122,0.1)" />
+            <path d="M104 58 A18 18 0 1 0 118 87 A14 14 0 1 1 104 58 Z" fill="#E8C67A" opacity="0.92" />
+            <path d="M38 184 Q100 164 162 184" stroke="#4A235A" stroke-width="1.2" fill="none" opacity="0.7" />
+            <path d="M56 148 Q100 118 144 148" stroke="#D92B4B" stroke-width="1" stroke-dasharray="3 3" fill="none" opacity="0.75" />
+            <g transform="translate(86, 112)" style="filter: drop-shadow(0 0 8px rgba(255,69,103,0.8));">
+              <path d="M14 14 C8 4, 0 5, 2 13 C4 18, 9 19, 14 16 C19 19, 24 18, 26 13 C28 5, 20 4, 14 14 Z" fill="#FF4567" />
+              <path d="M14 16 C10 19, 6 24, 9 26 C12 27, 13 22, 14 19 C15 22, 16 27, 19 26 C22 24, 18 19, 14 16 Z" fill="#D92B4B" />
+            </g>
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '창호지 너머의 붉은 날개',
+            paragraphs: [
+              '장마가 끝물이라던 밤, 툇마루 끝으로 빗방울이 떨어지는 소리가 유독 서늘했다. 여느 때와 다름없이 호롱불 심지를 돋우고 붓을 들었을 때, 닫힌 창호지 너머로 무언가 가볍게 부딪히는 소리가 들렸다.',
+              '톡, 하고 손끝으로 두드리는 것 같은 기척이었다. 바람에 날린 나뭇잎이라 여기며 고개를 숙였지만, 창호지 위로 번진 그림자는 분명 두 장의 날개를 천천히 접었다 펴고 있었다.',
+              '그것은 이 계절에 날아다닐 리 없는 붉은 나비였다. 마치 오래전 강물에 띄워 보냈던 누군가의 붉은 옷고름처럼, 어둠 속에서도 기묘하게 빛을 머금은 채 문고리 주변을 맴돌고 있었다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '불러서는 안 될 이름',
+            paragraphs: [
+              '문을 열자 젖은 흙냄새 대신 마른 백단향 냄새가 방 안으로 밀려들었다. 붉은 나비는 기다렸다는 듯 내 어깨를 스쳐 지나가며 책상 위 펼쳐진 백지 한가운데 내려앉았다.',
+              '이상한 일이었다. 나비가 날개를 한 번 떨 때마다, 먹물을 묻히지도 않은 종이 위에 아주 흐린 글자들이 하나씩 떠올랐다. 그것은 내가 지난 십 년간 입 밖에 내지 않기로 맹세했던 이름이었다.',
+              '“아직도 나를 잊지 못했구나.” 바람 소리인지, 귓가를 스치는 낮은 속삭임인지 알 수 없는 목소리가 밤비 사이로 흩어졌다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '유리병 속의 약속',
+            paragraphs: [
+              '기억은 언제나 가장 방심한 밤에 문을 두드린다. 나는 떨리는 손으로 책상 서랍 깊숙이 넣어두었던 작은 유리병을 꺼내 들었다. 안에는 말라붙은 수련 꽃잎 한 장과 끊어진 붉은 실이 잠들어 있었다.',
+              '나비가 유리병 위로 날아올랐다. 그 순간, 창밖의 거센 빗소리가 거짓말처럼 뚝 멎었다. 방 안의 공기가 서서히 연보라빛 안개로 채워지며, 닫혀 있던 문 너머로 낯익은 누각의 처마가 모습을 드러내기 시작했다.',
+              '지금 이 문턱을 넘으면, 다시는 이승의 아침으로 돌아오지 못할지도 모른다. 그럼에도 나는 기꺼이 붉은 나비의 뒤를 따라 첫발을 내디뎠다.'
+            ]
+          },
+          {
+            num: 4,
+            title: '저승의 문턱에서 마주한 얼굴',
+            paragraphs: [
+              '안개를 헤치고 건넌 작은 돌다리 끝에는 노란 호롱불을 밝힌 기와집 한 채가 서 있었다. 비가 오지 않는 그 마당에서, 십 년 전과 똑같은 얼굴을 한 네가 찻잔을 두 개 올려둔 채 나를 바라보고 있었다.',
+              '“오래 기다렸어.” 네가 웃으며 건넨 찻잔에서는 아직도 따뜻한 김이 피어오르고 있었다. 유리 온실처럼 고요한 그 밤, 우리의 멈춰 있던 시간이 비로소 다시 흐르기 시작했다.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dalmuri',
+        title: '달무리 저편의 방',
+        category: '애증·집착',
+        lengthType: '장편',
+        copy: '유리벽 너머로 너를 가둔 건 사랑이었을까, 두려움이었을까.',
+        price: 5500,
+        totalEps: 24,
+        coverGradient: 'from-[#2A173B] via-[#150E1F] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <circle cx="100" cy="108" r="56" stroke="#E8C67A" stroke-width="0.9" fill="none" opacity="0.38" />
+            <circle cx="100" cy="108" r="42" stroke="#4A235A" stroke-width="1.3" fill="rgba(74,35,90,0.25)" />
+            <rect x="84" y="88" width="32" height="44" rx="2" stroke="#E8C67A" stroke-width="1" fill="rgba(232,198,122,0.14)" />
+            <path d="M100 88 V132 M84 110 H116" stroke="#E8C67A" stroke-width="0.7" opacity="0.7" />
+            <circle cx="100" cy="108" r="3.2" fill="#FF4567" />
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '열쇠 없는 온실',
+            paragraphs: [
+              '그 방에는 창문이 많았지만 밖으로 나가는 문은 단 하나뿐이었다. 그리고 그 문의 열쇠는 언제나 너의 손목에 붉은 끈으로 묶여 있었다.',
+              '“바깥은 너무 차갑잖아. 여긴 언제나 네가 좋아하는 꽃들이 피어 있는데.” 너는 유리창에 맺힌 성에를 손끝으로 닦아내며 다정하게 속삭였다. 그 다정함이 나를 가장 깊게 옥죄고 있다는 걸 알면서도, 나는 끝내 고개를 돌리지 못했다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '금 간 달무리',
+            paragraphs: [
+              '달무리가 짙게 낀 밤이면 온실 천장으로 보랏빛 그림자가 길게 드리워졌다. 나는 그 그림자 아래서 너의 발소리를 기다리는 버릇이 생겼다.',
+              '증오한다고 수백 번을 되뇌어도, 문이 열리고 네가 따뜻한 차를 내려놓는 순간 내 안의 모든 가시는 허무하게 무너져 내렸다. 우리가 서로를 망가뜨리는 방식은 언제나 이토록 우아했다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '유리벽을 두드리는 밤',
+            paragraphs: [
+              '결국 나는 네가 잠든 틈을 타 손목의 붉은 매듭을 풀었다. 차가운 금속 열쇠가 손바닥에 닿는 순간, 심장이 아플 정도로 빠르게 뛰었다.',
+              '문을 열면 바깥의 어둠이 나를 집어삼킬 것이다. 그래도 돌아보았을 때, 눈을 뜬 네가 울 것 같은 얼굴로 나를 붙잡지 않았다면 나는 정말로 떠날 수 있었을까.'
+            ]
+          },
+          {
+            num: 4,
+            title: '다시 잠긴 문',
+            paragraphs: [
+              '열쇠를 바닥에 떨어뜨린 건 결국 나였다. 달빛 아래서 너는 말없이 내 손을 잡아 자신의 뺨에 가져다 대었다. 우리는 서로의 감옥이자 유일한 안식처였다.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pond',
+        title: '연못 아래 잠든 이름',
+        category: '환상·기담',
+        lengthType: '단편',
+        copy: '수련 꽃잎이 가라앉을 때마다 마을의 기억이 하나씩 지워졌다.',
+        price: 2200,
+        totalEps: 6,
+        coverGradient: 'from-[#181A32] via-[#1B1228] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <ellipse cx="100" cy="146" rx="58" ry="18" stroke="#E8C67A" stroke-width="0.9" fill="rgba(74,35,90,0.28)" opacity="0.75" />
+            <ellipse cx="100" cy="146" rx="36" ry="10" stroke="#E8C67A" stroke-width="0.6" fill="none" opacity="0.45" />
+            <path d="M100 132 C92 120, 86 126, 94 136 C88 134, 84 140, 96 142 C104 142, 112 140, 106 136 C114 126, 108 120, 100 132 Z" fill="#F09EBD" opacity="0.88" />
+            <circle cx="100" cy="70" r="14" fill="rgba(232,198,122,0.22)" />
+            <line x1="100" y1="88" x2="100" y2="122" stroke="#E8C67A" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.55" />
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '수련이 피는 우물가',
+            paragraphs: [
+              '마을 뒤편의 오래된 연못에는 밤에만 피는 분홍빛 수련이 자랐다. 어른들은 해가 지면 절대로 그 물결을 들여다보지 말라고 일렀다.',
+              '물속에 비친 자기 얼굴과 눈이 마주치면, 그날 밤 꿈에서 누군가 내 이름을 부른다는 소문 때문이었다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '사라진 사진 속 인물',
+            paragraphs: [
+              '이상한 일이 시작된 건 여름 장마가 갠 다음 날이었다. 마을 회관 벽에 걸린 단체 사진에서 맨 끝줄에 서 있던 아이의 얼굴이 흐릿하게 지워져 있었다.',
+              '아무도 그 아이의 이름을 기억하지 못했다. 오직 연못가에 떨어져 있던 젖은 붉은 리본만이 그곳에 누군가 서 있었음을 말해주고 있었다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '물결 아래의 속삭임',
+            paragraphs: [
+              '나는 손전등을 끄고 연못 가장자리에 무릎을 꿇었다. 잔잔하던 수면 위로 작은 파문이 일며, 어두운 물속에서 하얀 손끝 하나가 수련 줄기를 붙잡고 천천히 올라왔다.',
+              '“내 이름을 불러줘. 그래야 여기서 나갈 수 있어.”'
+            ]
+          },
+          {
+            num: 4,
+            title: '되찾은 기억의 조각',
+            paragraphs: [
+              '잊힌 이름을 입 밖으로 꺼내는 순간, 연못의 모든 수련이 일제히 꽃잎을 닫았다. 밤안개 사이로 오래전 잃어버렸던 나의 어릴 적 기억이 선명하게 되살아났다.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'teatable',
+        title: '자정의 찻상',
+        category: '이승·저승',
+        lengthType: '단편',
+        copy: '식지 않는 차 한 잔을 마시는 동안만 허락된 재회.',
+        price: 1900,
+        totalEps: 5,
+        coverGradient: 'from-[#2C1C26] via-[#181120] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <path d="M72 138 Q100 154 128 138 L122 156 Q100 164 78 156 Z" stroke="#E8C67A" stroke-width="1" fill="rgba(232,198,122,0.18)" />
+            <line x1="56" y1="162" x2="144" y2="162" stroke="#E8C67A" stroke-width="1" opacity="0.65" />
+            <path d="M92 126 Q86 108 96 94 T94 68" stroke="#F0EAE1" stroke-width="0.9" fill="none" opacity="0.45" />
+            <path d="M108 124 Q114 106 104 92 T108 72" stroke="#E8C67A" stroke-width="0.9" fill="none" opacity="0.58" />
+            <circle cx="132" cy="86" r="2.8" fill="#FF4567" />
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '열두 시에 열리는 찻집',
+            paragraphs: [
+              '골목 끝 낡은 한옥의 불빛은 오직 자정이 넘어서야 켜진다. 간판도 없는 그곳에 들어서는 손님들은 하나같이 누군가를 잃어버린 눈빛을 하고 있다.',
+              '주인은 말없이 국화꽃이 띄워진 따뜻한 찻잔 두 개를 상 위에 올려놓는다. 맞은편 자리는 비어 있지만, 차가 식기 전에 그 자리는 반드시 채워진다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '마지막으로 나누지 못한 인사',
+            paragraphs: [
+              '김이 서린 찻잔 너머로 그리웠던 실루엣이 천천히 모습을 드러냈다. 마치 어제 헤어졌던 것처럼 담담한 미소였다.',
+              '“그때 미안하다는 말을 못 했어.” 목이 메어 겨우 꺼낸 말에, 맞은편의 그림자는 조용히 고개를 저으며 찻잔을 들어 올렸다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '마지막 한 모금',
+            paragraphs: [
+              '찻잔의 바닥이 보일수록 방 안의 오르골 소리는 점점 느려졌다. 이 차가 다 식어버리면 우리는 다시 각자의 세계로 돌아가야 한다.',
+              '나는 차마 마지막 한 모금을 마시지 못한 채, 식어가는 잔을 두 손으로 감싸 쥐었다.'
+            ]
+          },
+          {
+            num: 4,
+            title: '새벽이 오기 전에',
+            paragraphs: [
+              '“이제는 잘 지내야 해.” 마지막 인사와 함께 문풍지가 흔들렸고, 내가 고개를 들었을 때 상 위에는 비어 있는 찻잔 옆에 붉은 꽃잎 한 장만 남아 있었다.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cocoon',
+        title: '붉은 고치',
+        category: '애증·집착',
+        lengthType: '장편',
+        copy: '도망칠 수 없다는 걸 알면서도, 나는 기꺼이 실을 감았다.',
+        price: 5900,
+        totalEps: 22,
+        coverGradient: 'from-[#361121] via-[#1B0D1C] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <ellipse cx="100" cy="116" rx="34" ry="52" stroke="#D92B4B" stroke-width="1.1" fill="rgba(217,43,75,0.14)" />
+            <path d="M70 96 Q100 112 130 96" stroke="#FF4567" stroke-width="0.9" fill="none" opacity="0.7" />
+            <path d="M68 118 Q100 134 132 118" stroke="#E8C67A" stroke-width="0.8" fill="none" opacity="0.6" />
+            <path d="M74 140 Q100 152 126 140" stroke="#FF4567" stroke-width="0.9" fill="none" opacity="0.7" />
+            <line x1="100" y1="36" x2="100" y2="64" stroke="#E8C67A" stroke-width="0.8" opacity="0.65" />
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '끊어지지 않는 매듭',
+            paragraphs: [
+              '처음 그 실이 손가락에 감겼을 때는 그저 가느다란 장난인 줄 알았다. 하지만 시간이 지날수록 붉은 실은 살결을 파고들며 우리 사이의 거리를 좁혀왔다.',
+              '네가 웃을 때마다 나는 숨이 막혔고, 네가 멀어질 때마다 나는 내 손으로 실을 잡아당겼다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '우아한 파멸',
+            paragraphs: [
+              '주변 사람들은 모두 그 관계를 멈추라고 말했다. 하지만 바깥의 빛은 너무 눈부셔서, 나는 차라리 네가 만들어준 어두운 고치 안에 머무는 편을 택했다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '날개가 돋아나는 밤',
+            paragraphs: [
+              '고치가 찢어지는 순간 우리는 함께 추락하거나, 완전히 다른 존재로 깨어날 것이다. 나는 주저 없이 가위를 내려놓았다.'
+            ]
+          },
+          {
+            num: 4,
+            title: '붉은 날개의 탄생',
+            paragraphs: [
+              '어둠을 뚫고 나온 것은 상처가 아니라, 서로의 이름을 품은 단 하나의 붉은 나비였다.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'guest',
+        title: '비 내리는 누각의 손님',
+        category: '환상·기담',
+        lengthType: '단편',
+        copy: '열세 번째 기둥 뒤에 서 있는 그림자는 누구의 것인가.',
+        price: 2500,
+        totalEps: 7,
+        coverGradient: 'from-[#1F1730] via-[#141020] to-[#0E0B14]',
+        svgArt: `
+          <svg viewBox="0 0 200 240" class="w-full h-full">
+            <path d="M46 96 Q100 72 154 96" stroke="#E8C67A" stroke-width="1.2" fill="none" opacity="0.85" />
+            <line x1="68" y1="96" x2="68" y2="168" stroke="#4A235A" stroke-width="2.2" />
+            <line x1="100" y1="88" x2="100" y2="168" stroke="#4A235A" stroke-width="2.2" />
+            <line x1="132" y1="96" x2="132" y2="168" stroke="#4A235A" stroke-width="2.2" />
+            <line x1="56" y1="168" x2="144" y2="168" stroke="#E8C67A" stroke-width="0.9" opacity="0.65" />
+            <circle cx="100" cy="128" r="10" fill="rgba(232,198,122,0.24)" />
+            <circle cx="100" cy="128" r="3" fill="#E8C67A" />
+          </svg>
+        `,
+        chapters: [
+          {
+            num: 1,
+            title: '기둥을 세지 마라',
+            paragraphs: [
+              '산속 고택의 누각에는 원래 열두 개의 기둥이 서 있었다. 그런데 폭우가 쏟아지는 밤이면, 툇마루 끝에서 기둥을 셀 때마다 꼭 하나가 더 늘어났다.',
+              '열세 번째 기둥은 나무가 아니라, 비에 젖은 검은 도포를 입고 등을 돌린 누군가의 그림자였다.'
+            ]
+          },
+          {
+            num: 2,
+            title: '젖은 발자국',
+            paragraphs: [
+              '아침에 일어나 마루를 살펴보았지만 비가 들이친 흔적은 없었다. 오직 내 방문 앞까지 이어진 맨발의 젖은 자국만이 밤사이 손님이 다녀갔음을 증명하고 있었다.'
+            ]
+          },
+          {
+            num: 3,
+            title: '돌아본 얼굴',
+            paragraphs: [
+              '그날 밤, 나는 일부러 등불을 켜지 않고 마루 끝에 앉아 기다렸다. 빗소리가 정점에 달했을 때, 열세 번째 기둥이 천천히 고개를 돌렸다.'
+            ]
+          },
+          {
+            num: 4,
+            title: '누각의 진짜 주인',
+            paragraphs: [
+              '어둠 속에서 마주한 것은 낯선 원혼이 아니라, 오래전 이 집을 지키겠다고 약속했던 나의 이름 모를 수호자였다.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ---------------------------------------------------------------------
+       2. Application State & LocalStorage Persistence (with try/catch)
+       --------------------------------------------------------------------- */
+    const DEFAULT_GUESTBOOK = [
+      {
+        id: 'gb-1',
+        name: '달빛 아래 산책',
+        date: '2026.11.27',
+        message: '첫 화면 유리구슬에 불이 켜지는 느낌부터 완전히 빠져들었어요. 자정의 찻상 읽고 한참을 멍하니 있었습니다.',
+        butterflies: 12,
+        reacted: false
+      },
+      {
+        id: 'gb-2',
+        name: '홍접의 기록자',
+        date: '2026.11.25',
+        message: '다크 모드로 밤에 빗소리 들으면서 읽으니까 진짜 비밀 서재에 들어온 기분이에요. 붉은 고치 완결까지 단숨에 읽었습니다!',
+        butterflies: 9,
+        reacted: false
+      },
+      {
+        id: 'gb-3',
+        name: '연보라 안개',
+        date: '2026.11.22',
+        message: '쿠키 결제 없이 깔끔하게 소장할 수 있어서 너무 좋아요. 앞으로 올라올 이야기들 모두 기대하고 있을게요.',
+        butterflies: 7,
+        reacted: false
+      }
+    ];
+
+    const DEFAULT_NOTICES = [
+      {
+        id: 'notice-1',
+        author: '작가 이플 · 루리움',
+        date: '2026.11.28',
+        title: '유리 온실의 문이 곧 열립니다 — 루리움 오픈 준비 소식',
+        body: '안녕하세요, 독자님들. 이플입니다.\n밤비가 닿지 않는 작은 한옥 누각, 루리움(Lurium)의 공간을 하나씩 정성껏 다듬고 있어요.\n\n적연서원에 작품 검색 기능과 단편·장편 구분을 더해 원하는 호흡의 이야기를 더 편하게 찾으실 수 있도록 준비했습니다. 궁금한 점이나 보고 싶은 이야기가 있다면 아래 댓글로 편하게 안부를 남겨주세요!',
+        butterflies: 21,
+        reacted: false,
+        comments: [
+          {
+            id: 'nc-1',
+            name: '밤비산책',
+            date: '2026.11.28',
+            text: '작가님 오픈 준비 너무 고생 많으세요! 단편이랑 장편 나뉘어 있어서 고르기 훨씬 편해졌어요.'
+          },
+          {
+            id: 'nc-2',
+            name: '적연나비',
+            date: '2026.11.28',
+            text: '홍접야화랑 자정의 찻상 분위기 너무 좋아요. 정식 오픈 손꼽아 기다릴게요!'
+          }
+        ]
+      },
+      {
+        id: 'notice-2',
+        author: '작가 이플 · 루리움',
+        date: '2026.11.24',
+        title: '단건 소장 가격 및 월간 자유이용권 안내',
+        body: '루리움의 모든 작품은 1~3화 무료로 열어두고 있으며, 단편은 1,900~2,500원, 장편은 4,900~5,900원으로 부담 없이 평생 소장하실 수 있습니다.\n\n월간 자유이용권은 기존 공개된 전 작품을 30일간 자유롭게 열람하실 수 있는 이용권이며, 최신 신작은 단권 결제로 가장 먼저 만나보실 수 있도록 운영할 예정입니다. 늘 찾아와 주셔서 감사합니다.',
+        butterflies: 16,
+        reacted: false,
+        comments: [
+          {
+            id: 'nc-3',
+            name: '달빛서원',
+            date: '2026.11.25',
+            text: '단편 가격대도 가볍고 깔끔해서 좋네요! 신작도 나오면 바로 단권 소장하겠습니다 :)'
+          }
+        ]
+      }
+    ];
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {
+        // Fallback silently to in-memory default
+      }
+      return fallback;
+    }
+
+    function saveToStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (err) {
+        // Ignore quota / sandboxed storage errors
+      }
+    }
+
+    const state = {
+      activeView: 'stories',
+      activeFilter: '전체',
+      searchQuery: '',
+      libraryTab: 'owned',
+      hasAllPass: false,
+      unlockedNovelIds: new Set(['teatable']),
+      bookmarkedNovelIds: new Set(['hongjeop']),
+      progressMap: {
+        teatable: 45
+      },
+      customMedia: {
+        url: null,
+        type: null, // 'image' | 'video'
+        mode: 'orb' // 'orb' | 'fullscreen'
+      },
+      pendingCheckout: null,
+      reader: {
+        novelId: null,
+        chapterIdx: 0,
+        theme: 'dark', // Default: Midnight Obsidian Dark Mode
+        fontSize: 16
+      },
+      guestbook: loadFromStorage('lurium_guestbook_v2', DEFAULT_GUESTBOOK),
+      notices: loadFromStorage('lurium_notices_v1', DEFAULT_NOTICES)
+    };
+
+    /* ---------------------------------------------------------------------
+       3. Custom Photo / Video Loader (원형 구슬 / 전체 배경 / 기본 이미지)
+       --------------------------------------------------------------------- */
+    function handleCustomMediaUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (state.customMedia.url) {
+        URL.revokeObjectURL(state.customMedia.url);
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith('video/');
+
+      state.customMedia.url = objectUrl;
+      state.customMedia.type = isVideo ? 'video' : 'image';
+
+      applyCustomMediaDisplay();
+      document.getElementById('reset-media-btn').classList.remove('hidden');
+      document.getElementById('media-mode-toggle').classList.remove('hidden');
+
+      showToast(isVideo
+        ? '내 테라리움 영상이 적용되었습니다! 원형 구슬 / 전체 배경을 전환해 보세요.'
+        : '내 테라리움 사진이 적용되었습니다! 원형 구슬 / 전체 배경을 전환해 보세요.');
+
+      event.target.value = '';
+    }
+
+    function setMediaDisplayMode(mode) {
+      state.customMedia.mode = mode;
+      applyCustomMediaDisplay();
+    }
+
+    function applyCustomMediaDisplay() {
+      const { url, type, mode } = state.customMedia;
+      const orbWrap = document.getElementById('terrarium-orb-wrap');
+      const orbSvg = document.getElementById('orb-default-svg');
+      const orbImg = document.getElementById('orb-custom-img');
+      const orbVid = document.getElementById('orb-custom-video');
+      const mist1 = document.getElementById('orb-mist-1');
+      const mist2 = document.getElementById('orb-mist-2');
+
+      const fsBackdrop = document.getElementById('intro-fullscreen-backdrop');
+      const fsImg = document.getElementById('fs-custom-img');
+      const fsVid = document.getElementById('fs-custom-video');
+
+      const modeOrbBtn = document.getElementById('mode-orb-btn');
+      const modeFullBtn = document.getElementById('mode-full-btn');
+
+      if (mode === 'orb') {
+        modeOrbBtn.className = 'px-3 py-1 rounded-full bg-plumLight/80 text-gold transition-all';
+        modeFullBtn.className = 'px-3 py-1 rounded-full text-muted hover:text-hanji transition-all';
+      } else {
+        modeOrbBtn.className = 'px-3 py-1 rounded-full text-muted hover:text-hanji transition-all';
+        modeFullBtn.className = 'px-3 py-1 rounded-full bg-plumLight/80 text-gold transition-all';
+      }
+
+      if (!url) {
+        orbWrap.classList.remove('hidden');
+        orbSvg.classList.remove('hidden');
+        mist1.classList.remove('hidden');
+        mist2.classList.remove('hidden');
+
+        orbImg.classList.add('hidden');
+        orbVid.classList.add('hidden');
+        orbVid.pause();
+
+        fsBackdrop.classList.add('hidden');
+        fsImg.classList.add('hidden');
+        fsVid.classList.add('hidden');
+        fsVid.pause();
+        return;
+      }
+
+      if (mode === 'orb') {
+        orbWrap.classList.remove('hidden');
+        orbSvg.classList.add('hidden');
+        mist1.classList.add('hidden');
+        mist2.classList.add('hidden');
+
+        fsBackdrop.classList.add('hidden');
+        fsVid.pause();
+
+        if (type === 'video') {
+          orbImg.classList.add('hidden');
+          orbVid.src = url;
+          orbVid.classList.remove('hidden');
+          orbVid.play().catch(() => {});
+        } else {
+          orbVid.classList.add('hidden');
+          orbVid.pause();
+          orbImg.src = url;
+          orbImg.classList.remove('hidden');
+        }
+      } else {
+        orbWrap.classList.add('hidden');
+        orbVid.pause();
+        fsBackdrop.classList.remove('hidden');
+
+        if (type === 'video') {
+          fsImg.classList.add('hidden');
+          fsVid.src = url;
+          fsVid.classList.remove('hidden');
+          fsVid.play().catch(() => {});
+        } else {
+          fsVid.classList.add('hidden');
+          fsVid.pause();
+          fsImg.src = url;
+          fsImg.classList.remove('hidden');
+        }
+      }
+    }
+
+    function resetCustomMedia() {
+      if (state.customMedia.url) {
+        URL.revokeObjectURL(state.customMedia.url);
+      }
+      state.customMedia = { url: null, type: null, mode: 'orb' };
+      document.getElementById('reset-media-btn').classList.add('hidden');
+      document.getElementById('media-mode-toggle').classList.add('hidden');
+      applyCustomMediaDisplay();
+      showToast('기본 궁중 누각 유리구슬 이미지로 되돌렸습니다.');
+    }
+
+    /* ---------------------------------------------------------------------
+       4. Rainy Night + Drifting Fireflies & Crimson Particles Canvas
+       --------------------------------------------------------------------- */
+    function initRainCanvas() {
+      const canvas = document.getElementById('rain-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drops = [];
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const dropCount = Math.min(115, Math.floor(window.innerWidth / 10));
+        drops = Array.from({ length: dropCount }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 12 + Math.random() * 20,
+          speed: 3.6 + Math.random() * 4.5,
+          opacity: 0.08 + Math.random() * 0.25
+        }));
+
+        const pCount = Math.min(26, Math.floor(window.innerWidth / 45) + 10);
+        particles = Array.from({ length: pCount }, (_, idx) => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.2 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.2 - Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          isCrimson: idx % 4 === 0
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.lineWidth = 1;
+        ctx.lineCap = 'round';
+        for (const d of drops) {
+          ctx.strokeStyle = `rgba(186, 174, 212, ${d.opacity})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - 1.6, d.y + d.len);
+          ctx.stroke();
+
+          d.y += d.speed;
+          d.x -= 0.35;
+          if (d.y > canvas.height) {
+            d.y = -d.len;
+            d.x = Math.random() * canvas.width;
+          }
+        }
+
+        for (const p of particles) {
+          p.phase += 0.03;
+          p.x += p.vx + Math.sin(p.phase) * 0.25;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          const alpha = 0.25 + (Math.sin(p.phase) + 1) * 0.32;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isCrimson
+            ? `rgba(255, 69, 103, ${alpha})`
+            : `rgba(232, 198, 122, ${alpha})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    function enterMainSite() {
+      const btn = document.getElementById('enter-site-btn');
+      btn.classList.add('gold-active');
+      setTimeout(() => {
+        document.getElementById('intro-overlay').classList.add('fade-out');
+        document.body.classList.remove('overflow-hidden');
+        setTimeout(() => btn.classList.remove('gold-active'), 600);
+      }, 380);
+    }
+
+    function replayIntro() {
+      document.getElementById('intro-overlay').classList.remove('fade-out');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------------------
+       5. SPA Navigation across 6 Rooms
+       --------------------------------------------------------------------- */
+    function navigateTo(viewName) {
+      state.activeView = viewName;
+
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('view-animate');
+        void target.offsetWidth;
+        target.classList.add('view-animate');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        const titleEl = btn.querySelector('.nav-title');
+        const subEl = btn.querySelector('.nav-sub');
+        if (isActive) {
+          btn.classList.add('bg-plum/45', 'border', 'border-gold/30');
+          titleEl.classList.add('text-gold');
+          titleEl.classList.remove('text-hanji/85');
+          subEl.classList.add('text-gold/80');
+          subEl.classList.remove('text-muted/75');
+        } else {
+          btn.classList.remove('bg-plum/45', 'border', 'border-gold/30');
+          titleEl.classList.remove('text-gold');
+          titleEl.classList.add('text-hanji/85');
+          subEl.classList.remove('text-gold/80');
+          subEl.classList.add('text-muted/75');
+        }
+      });
+
+      if (viewName === 'library') renderLibrary();
+      if (viewName === 'notices') renderNotices();
+      if (viewName === 'guestbook') renderGuestbook();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------------------
+       6. Story Gallery, Search & Bookmarking
+       --------------------------------------------------------------------- */
+    function handleStorySearch(value) {
+      state.searchQuery = value.trim();
+      const clearBtn = document.getElementById('story-search-clear');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      }
+      renderStories();
+    }
+
+    function clearStorySearch() {
+      const input = document.getElementById('story-search-input');
+      if (input) input.value = '';
+      state.searchQuery = '';
+      document.getElementById('story-search-clear').classList.add('hidden');
+      renderStories();
+    }
+
+    function filterStories(category) {
+      state.activeFilter = category;
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        const active = pill.dataset.filter === category;
+        pill.className = active
+          ? 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all border-gold/65 bg-plum/55 text-gold shadow-[0_0_16px_rgba(74,35,90,0.45)]'
+          : 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide border transition-all border-gold/15 bg-obsidianLight/65 text-muted hover:border-gold/40 hover:text-hanji';
+      });
+      renderStories();
+    }
+
+    function toggleBookmark(novelId, e) {
+      if (e) e.stopPropagation();
+      const novel = NOVELS.find(n => n.id === novelId);
+      if (!novel) return;
+
+      if (state.bookmarkedNovelIds.has(novelId)) {
+        state.bookmarkedNovelIds.delete(novelId);
+        showToast(`『${novel.title}』 찜하기를 해제했습니다.`);
+      } else {
+        state.bookmarkedNovelIds.add(novelId);
+        showToast(`『${novel.title}』을 달별서(내 서재)에 찜해두었습니다. ✦`);
+      }
+
+      renderStories();
+      if (state.activeView === 'library') renderLibrary();
+      updateReaderBookmarkIcon();
+    }
+
+    function renderStories() {
+      const grid = document.getElementById('stories-grid');
+      const q = state.searchQuery.toLowerCase();
+
+      const filtered = NOVELS.filter(n => {
+        const matchesCat = state.activeFilter === '전체' || n.category === state.activeFilter;
+        const matchesSearch = !q ||
+          n.title.toLowerCase().includes(q) ||
+          n.copy.toLowerCase().includes(q) ||
+          n.category.toLowerCase().includes(q) ||
+          n.lengthType.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 rounded-2xl border border-gold/15 bg-obsidianLight/65">
+            <p class="text-sm text-muted mb-3">검색어와 일치하는 이야기를 찾지 못했습니다.</p>
+            <button type="button" onclick="clearStorySearch()" class="px-4 py-2 rounded-full border border-gold/40 text-xs text-gold hover:bg-gold/10 transition-colors">
+              검색어 초기화
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(novel => {
+        const isOwned = state.hasAllPass || state.unlockedNovelIds.has(novel.id);
+        const isBookmarked = state.bookmarkedNovelIds.has(novel.id);
+        const lengthBadgeCls = novel.lengthType === '장편'
+          ? 'bg-plum/85 border-gold/45 text-gold'
+          : 'bg-obsidian/80 border-plumLight/60 text-hanji/90';
+
+        return `
+          <article
+            onclick="openReader('${novel.id}', 0)"
+            class="novel-card group cursor-pointer rounded-2xl border border-gold/15 bg-obsidianLight/85 overflow-hidden flex flex-col"
+          >
+            <!-- Cover Art -->
+            <div class="relative aspect-[5/6] bg-gradient-to-b ${novel.coverGradient} p-5 flex items-center justify-center overflow-hidden border-b border-gold/10">
+              <div class="absolute inset-3 border border-gold/15 rounded-lg pointer-events-none group-hover:border-gold/40 transition-colors"></div>
+
+              <div class="w-4/5 h-4/5 transform group-hover:scale-105 transition-transform duration-700">
+                ${novel.svgArt}
+              </div>
+
+              <!-- Top-Left: Category Badge + 단편/장편 Badge -->
+              <div class="absolute top-5 left-5 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-obsidian/75 border border-plumLight/50 text-[10px] tracking-wider text-hanji/90 backdrop-blur-sm">
+                  ${novel.category}
+                </span>
+                <span class="px-2 py-1 rounded-full border text-[10px] tracking-wider backdrop-blur-sm ${lengthBadgeCls}">
+                  ${novel.lengthType}
+                </span>
+              </div>
+
+              <!-- Right Top: Status + Bookmark -->
+              <div class="absolute top-5 right-5 flex items-center gap-1.5">
+                ${isOwned
+                  ? `<span class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/55 text-[10px] tracking-wider text-gold backdrop-blur-sm">소장중</span>`
+                  : `<span class="px-2.5 py-1 rounded-full bg-crimson/20 border border-crimson/50 text-[10px] tracking-wider text-crimsonGlow backdrop-blur-sm">1~3화 무료</span>`
+                }
+                <button
+                  type="button"
+                  onclick="toggleBookmark('${novel.id}', event)"
+                  title="달별서에 찜하기"
+                  aria-label="찜하기"
+                  class="w-7 h-7 rounded-full bg-obsidian/75 border border-gold/25 flex items-center justify-center text-xs transition-colors ${isBookmarked ? 'text-crimsonGlow border-crimson/60' : 'text-muted hover:text-hanji'}"
+                >
+                  ${isBookmarked ? '♥' : '♡'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-serifkr text-lg text-hanji group-hover:text-gold transition-colors truncate">${novel.title}</h3>
+                  <span class="text-[11px] text-muted shrink-0">총 ${novel.totalEps}화</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-muted leading-relaxed mb-4">“${novel.copy}”</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-gold/10 text-xs">
+                <span class="text-gold/90 font-medium">${novel.price.toLocaleString()}원 <span class="text-muted font-normal">· 1~3화 무료</span></span>
+                <span class="text-muted group-hover:text-hanji transition-colors">읽기 →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       7. Interactive Novel Viewer (웹뷰어)
+       --------------------------------------------------------------------- */
+    function openReader(novelId, chapterIdx = 0) {
+      const novel = NOVELS.find(n => n.id === novelId);
+      if (!novel) return;
+
+      state.reader.novelId = novelId;
+      state.reader.chapterIdx = chapterIdx;
+
+      const modal = document.getElementById('reader-modal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      applyReaderTheme();
+      updateReaderBookmarkIcon();
+      renderReaderContent();
+      modal.scrollTo({ top: 0 });
+    }
+
+    function closeReader() {
+      document.getElementById('reader-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      renderStories();
+      if (state.activeView === 'library') renderLibrary();
+    }
+
+    function toggleCurrentReaderBookmark() {
+      if (!state.reader.novelId) return;
+      toggleBookmark(state.reader.novelId);
+    }
+
+    function updateReaderBookmarkIcon() {
+      const btn = document.getElementById('reader-bookmark-btn');
+      if (!btn || !state.reader.novelId) return;
+      const marked = state.bookmarkedNovelIds.has(state.reader.novelId);
+      btn.textContent = marked ? '♥' : '♡';
+      btn.classList.toggle('text-crimsonGlow', marked);
+    }
+
+    function isNovelUnlocked(novelId) {
+      return state.hasAllPass || state.unlockedNovelIds.has(novelId);
+    }
+
+    function selectChapter(idx) {
+      state.reader.chapterIdx = idx;
+      renderReaderContent();
+      document.getElementById('reader-modal').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReaderContent() {
+      const novel = NOVELS.find(n => n.id === state.reader.novelId);
+      if (!novel) return;
+
+      const unlocked = isNovelUnlocked(novel.id);
+      const idx = state.reader.chapterIdx;
+      const chapter = novel.chapters[idx];
+      const isLockedView = idx >= 3 && !unlocked;
+
+      document.getElementById('reader-novel-title').textContent = novel.title;
+      document.getElementById('reader-chapter-label').textContent =
+        idx < 3 ? `${chapter.num}화 · 무료 공개` : (unlocked ? `${chapter.num}화 · 소장 열람` : `${chapter.num}화 · 유료 회차`);
+
+      const tabsEl = document.getElementById('reader-chapter-tabs');
+      tabsEl.innerHTML = novel.chapters.map((ch, i) => {
+        const isCurrent = i === idx;
+        const locked = i >= 3 && !unlocked;
+        const baseCls = isCurrent
+          ? 'border-gold bg-gold/20 text-gold font-medium'
+          : 'border-current/15 opacity-70 hover:opacity-100';
+        const label = i < 3 ? `${ch.num}화 무료` : (locked ? `${ch.num}화 🔒` : `${ch.num}화`);
+        return `
+          <button type="button" onclick="selectChapter(${i})" class="px-3 py-1 rounded-full border text-[11px] shrink-0 transition-all ${baseCls}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      const epSub = document.getElementById('reader-ep-subtitle');
+      const epTitle = document.getElementById('reader-ep-title');
+      const proseEl = document.getElementById('reader-prose');
+      const footerEl = document.getElementById('reader-footer-area');
+
+      proseEl.style.fontSize = `${state.reader.fontSize}px`;
+
+      if (isLockedView) {
+        epSub.textContent = `제 ${chapter.num} 화`;
+        epTitle.textContent = chapter.title;
+        proseEl.innerHTML = `
+          <p class="opacity-45 select-none blur-[2.5px]">
+            안개를 헤치고 건넌 작은 돌다리 끝에는 노란 호롱불을 밝힌 기와집 한 채가 서 있었다. 비가 오지 않는 그 마당에서, 오래전 잃어버렸던 얼굴이 따뜻한 찻잔을 올려둔 채 나를 바라보고 있었다...
+          </p>
+        `;
+        footerEl.innerHTML = buildPaywallCard(novel);
+        return;
+      }
+
+      epSub.textContent = `제 ${chapter.num} 화`;
+      epTitle.textContent = chapter.title;
+      proseEl.innerHTML = chapter.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      const pct = Math.min(100, Math.round(((idx + 1) / novel.chapters.length) * 100));
+      state.progressMap[novel.id] = Math.max(state.progressMap[novel.id] || 0, pct);
+
+      if (idx === 2 && !unlocked) {
+        footerEl.innerHTML = buildPaywallCard(novel);
+      } else if (idx < novel.chapters.length - 1) {
+        footerEl.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            ${idx > 0
+              ? `<button type="button" onclick="selectChapter(${idx - 1})" class="px-4 py-2.5 rounded-xl border border-current/20 text-xs sm:text-sm hover:border-gold transition-colors">← 이전 화</button>`
+              : `<span></span>`
+            }
+            <button type="button" onclick="selectChapter(${idx + 1})" class="px-5 py-2.5 rounded-xl border border-gold/55 bg-gold/15 text-gold text-xs sm:text-sm hover:bg-gold/25 transition-colors">
+              다음 화 읽기 (${idx + 2}화) →
+            </button>
+          </div>
+        `;
+      } else {
+        footerEl.innerHTML = `
+          <div class="text-center py-4">
+            <p class="text-xs text-gold/85 tracking-widest mb-3">✦ 기록의 끝자락에 닿았습니다 ✦</p>
+            <button type="button" onclick="closeReader()" class="px-6 py-2.5 rounded-full border border-gold/45 text-xs sm:text-sm hover:bg-gold/15 transition-colors">
+              적연서원으로 돌아가기
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function buildPaywallCard(novel) {
+      const isDark = state.reader.theme === 'dark';
+      const cardBg = isDark
+        ? 'bg-gradient-to-b from-plum/50 to-obsidianLight border-gold/35 text-hanji'
+        : 'bg-[#EBE4D8] border-[#C5B49A] text-hanjiInk';
+
+      return `
+        <div class="rounded-2xl border p-6 sm:p-8 text-center shadow-xl ${cardBg}">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-crimson/20 border border-crimson/45 mb-4">
+            <svg width="18" height="18" viewBox="0 0 24 24" style="filter: drop-shadow(0 0 5px #FF4567);">
+              <path d="M12 12 C8 5, 2 5, 3 11 C4 14, 8 15, 12 13 C16 15, 20 14, 21 11 C22 5, 16 5, 12 12 Z" fill="#FF4567" />
+              <path d="M12 13 C9 15, 6 19, 8 20 C10 21, 11.5 17, 12 15 C12.5 17, 14 21, 16 20 C18 19, 15 15, 12 13 Z" fill="#D92B4B" />
+            </svg>
+          </div>
+          <p class="font-serifkr text-base sm:text-lg leading-relaxed mb-2">
+            무료 열람 구간(1~3화)이 끝났습니다.
+          </p>
+          <p class="text-xs sm:text-sm opacity-75 mb-6">
+            붉은 나비의 다음 기록을 열어보시겠습니까?
+          </p>
+
+          <div class="space-y-3 max-w-md mx-auto">
+            <button
+              type="button"
+              onclick="openCheckoutModal({ type: 'single', novelId: '${novel.id}', title: '『${novel.title}』 단건 소장', price: ${novel.price}, desc: '완결까지 기간 제한 없이 평생 소장' })"
+              class="w-full py-3.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#f2da00] text-[#191919] font-semibold text-xs sm:text-sm transition-all shadow-md"
+            >
+              단건 소장 결제 (${novel.price.toLocaleString()}원)
+            </button>
+            <button
+              type="button"
+              onclick="openCheckoutModal({ type: 'pass', novelId: '${novel.id}', title: '월간 자유이용권 (30일)', price: 14900, desc: '루리움 기존 전 작품 30일 무제한 열람 (최신 신작 제외)' })"
+              class="w-full py-3.5 px-4 rounded-xl border border-gold/60 bg-plum/60 hover:bg-plum/80 text-hanji text-xs sm:text-sm transition-all"
+            >
+              월간 자유이용권으로 전 작품 열람 (14,900원)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReaderTheme() {
+      state.reader.theme = state.reader.theme === 'dark' ? 'hanji' : 'dark';
+      applyReaderTheme();
+      renderReaderContent();
+    }
+
+    function applyReaderTheme() {
+      const modal = document.getElementById('reader-modal');
+      const topbar = document.getElementById('reader-topbar');
+      const icon = document.getElementById('reader-theme-icon');
+      const text = document.getElementById('reader-theme-text');
+
+      if (state.reader.theme === 'dark') {
+        modal.classList.add('reader-dark');
+        modal.classList.remove('reader-hanji');
+        topbar.style.backgroundColor = 'rgba(14, 11, 20, 0.94)';
+        icon.textContent = '☀';
+        text.textContent = '한지 모드';
+      } else {
+        modal.classList.remove('reader-dark');
+        modal.classList.add('reader-hanji');
+        topbar.style.backgroundColor = 'rgba(244, 239, 230, 0.95)';
+        icon.textContent = '☾';
+        text.textContent = '다크 모드';
+      }
+    }
+
+    function adjustFontSize(delta) {
+      state.reader.fontSize = Math.min(22, Math.max(13, state.reader.fontSize + delta));
+      document.getElementById('reader-prose').style.fontSize = `${state.reader.fontSize}px`;
+    }
+
+    /* ---------------------------------------------------------------------
+       8. KakaoPay / NaverPay Mockup Checkout Modal
+       --------------------------------------------------------------------- */
+    function openCheckoutModal(order) {
+      state.pendingCheckout = order;
+      document.getElementById('checkout-item-title').textContent = order.title;
+      document.getElementById('checkout-item-desc').textContent = order.desc;
+      document.getElementById('checkout-item-price').textContent = `${order.price.toLocaleString()}원`;
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function completeCheckoutDemo(method) {
+      const order = state.pendingCheckout;
+      closeCheckoutModal();
+      if (!order) return;
+
+      if (order.type === 'pass') {
+        state.hasAllPass = true;
+        NOVELS.forEach(n => state.unlockedNovelIds.add(n.id));
+        showToast(`${method} 결제가 완료되어 루리움 전 작품이 열렸습니다! ✦`);
+      } else if (order.type === 'single' && order.novelId) {
+        state.unlockedNovelIds.add(order.novelId);
+        if (!state.progressMap[order.novelId]) state.progressMap[order.novelId] = 75;
+        showToast(`${method} 결제가 완료되어 달별서(내 서재)에 소장되었습니다! ✦`);
+      }
+
+      const readerModal = document.getElementById('reader-modal');
+      if (!readerModal.classList.contains('hidden')) {
+        state.reader.chapterIdx = 3;
+        renderReaderContent();
+        readerModal.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      renderStories();
+      if (state.activeView === 'library') renderLibrary();
+    }
+
+    /* ---------------------------------------------------------------------
+       9. 달별서 (My Library — Owned/Recent & Bookmarked Tabs)
+       --------------------------------------------------------------------- */
+    function switchLibraryTab(tab) {
+      state.libraryTab = tab;
+      const ownedBtn = document.getElementById('lib-tab-owned');
+      const bmBtn = document.getElementById('lib-tab-bookmarks');
+
+      if (tab === 'owned') {
+        ownedBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 bg-plum/50 text-gold transition-all';
+        bmBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/15 bg-obsidianLight/60 text-muted hover:text-hanji transition-all';
+      } else {
+        ownedBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/15 bg-obsidianLight/60 text-muted hover:text-hanji transition-all';
+        bmBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 bg-plum/50 text-gold transition-all';
+      }
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const listEl = document.getElementById('library-list');
+      const statusText = document.getElementById('library-status-text');
+      const bmCountEl = document.getElementById('bookmark-count');
+
+      const ownedNovels = NOVELS.filter(n => state.hasAllPass || state.unlockedNovelIds.has(n.id));
+      const bookmarkedNovels = NOVELS.filter(n => state.bookmarkedNovelIds.has(n.id));
+
+      if (bmCountEl) bmCountEl.textContent = bookmarkedNovels.length;
+      statusText.textContent = state.hasAllPass
+        ? `자유이용권 활성화 · 전 작품 ${ownedNovels.length}편`
+        : `소장 중인 기록 ${ownedNovels.length}편`;
+
+      const targetList = state.libraryTab === 'owned' ? ownedNovels : bookmarkedNovels;
+
+      if (targetList.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-16 rounded-2xl border border-gold/15 bg-obsidianLight/65">
+            <p class="text-sm text-muted mb-4">
+              ${state.libraryTab === 'owned' ? '아직 달별서에 보관된 이야기가 없습니다.' : '아직 찜해둔 이야기가 없습니다.'}
+            </p>
+            <button type="button" onclick="navigateTo('stories')" class="px-5 py-2.5 rounded-full border border-gold/45 text-xs text-gold hover:bg-gold/10 transition-colors">
+              적연서원 둘러보기
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = targetList.map(novel => {
+        const pct = state.progressMap[novel.id] || 0;
+        const isOwned = state.hasAllPass || state.unlockedNovelIds.has(novel.id);
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-gold/15 bg-obsidianLight/85 p-5 hover:border-gold/35 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-20 rounded-xl bg-gradient-to-b ${novel.coverGradient} border border-gold/20 p-1.5 shrink-0 flex items-center justify-center">
+                ${novel.svgArt}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] tracking-wider text-gold/85">${novel.category}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full border border-gold/25 text-hanji/80">${novel.lengthType}</span>
+                  ${isOwned ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-gold">소장중</span>` : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-crimson/15 text-crimsonGlow">1~3화 무료</span>`}
+                </div>
+                <h3 class="font-serifkr text-base sm:text-lg text-hanji truncate mt-0.5">${novel.title}</h3>
+                <p class="text-xs text-muted mt-0.5 line-clamp-1">${novel.copy}</p>
+
+                <div class="mt-3 flex items-center gap-3">
+                  <div class="w-36 sm:w-48 h-1.5 rounded-full bg-obsidian overflow-hidden border border-gold/15">
+                    <div class="h-full bg-gradient-to-r from-goldDeep to-gold rounded-full" style="width: ${pct}%;"></div>
+                  </div>
+                  <span class="text-[11px] text-gold/85">${pct > 0 ? `${pct}% 읽음` : '읽기 전'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="openReader('${novel.id}', ${pct >= 75 && isOwned ? 3 : 0})"
+                class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl border border-gold/45 bg-plum/35 hover:bg-gold/15 text-xs sm:text-sm text-hanji hover:text-gold transition-all"
+              >
+                ${pct > 0 ? '이어 읽기' : '첫 화 읽기'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       10. 연서각 (YouTube Community-style Posts + Reader Comments)
+       --------------------------------------------------------------------- */
+    function renderNotices() {
+      const list = document.getElementById('notices-list');
+      if (!list) return;
+
+      list.innerHTML = state.notices.map(notice => `
+        <article class="rounded-2xl border border-gold/20 bg-obsidianLight/85 p-5 sm:p-6 shadow-lg">
+          <!-- Post Header -->
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-plum/65 border border-gold/35 flex items-center justify-center shrink-0">
+                ${CRIMSON_BUTTERFLY_SVG}
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm text-gold/95 font-medium">${escapeHtml(notice.author)}</p>
+                <p class="text-[11px] text-muted/70">${notice.date}</p>
+              </div>
+            </div>
+            <span class="text-[10px] tracking-widest px-2.5 py-1 rounded-full border border-crimson/40 bg-crimson/15 text-crimsonGlow">공지</span>
+          </div>
+
+          <!-- Post Title & Body -->
+          <h3 class="font-serifkr text-base sm:text-lg text-hanji mb-2.5">${escapeHtml(notice.title)}</h3>
+          <p class="text-xs sm:text-sm text-hanji/85 leading-relaxed whitespace-pre-line mb-5">${escapeHtml(notice.body)}</p>
+
+          <!-- Reaction Bar -->
+          <div class="flex items-center justify-between pb-4 border-b border-gold/15">
+            <button
+              type="button"
+              onclick="reactNotice('${notice.id}')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs transition-all ${notice.reacted
+                ? 'border-crimson/70 bg-crimson/20 text-crimsonGlow'
+                : 'border-gold/20 bg-obsidian/70 text-muted hover:border-crimson/50 hover:text-crimsonGlow'}"
+            >
+              ${CRIMSON_BUTTERFLY_SVG}
+              <span>붉은 나비 ${notice.butterflies || 0}</span>
+            </button>
+            <span class="text-xs text-muted">댓글 ${notice.comments.length}개</span>
+          </div>
+
+          <!-- Reader Comments List -->
+          <div class="mt-4 space-y-2.5">
+            ${notice.comments.map(c => `
+              <div class="rounded-xl border border-gold/10 bg-obsidian/65 px-4 py-3">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs text-gold/90 font-medium">${escapeHtml(c.name)}</span>
+                  <span class="text-[10px] text-muted/65">${c.date}</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-hanji/85 leading-relaxed">${escapeHtml(c.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Add Reader Comment Form -->
+          <form onsubmit="submitNoticeComment(event, '${notice.id}')" class="mt-4 pt-3 border-t border-gold/10 flex flex-col sm:flex-row gap-2">
+            <input
+              id="nc-name-${notice.id}"
+              type="text"
+              maxlength="18"
+              required
+              placeholder="닉네임"
+              class="sm:w-32 rounded-xl bg-obsidian border border-plumLight/50 px-3 py-2 text-xs text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/65 transition-colors"
+            />
+            <div class="flex-1 flex gap-2">
+              <input
+                id="nc-text-${notice.id}"
+                type="text"
+                maxlength="200"
+                required
+                placeholder="작가님께 따뜻한 댓글을 남겨주세요..."
+                class="flex-1 rounded-xl bg-obsidian border border-plumLight/50 px-3 py-2 text-xs text-hanji placeholder:text-muted/45 focus:outline-none focus:border-gold/65 transition-colors"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-xl border border-gold/45 bg-plum/45 hover:bg-gold/15 text-xs text-gold transition-colors shrink-0"
+              >
+                등록
+              </button>
+            </div>
+          </form>
+        </article>
+      `).join('');
+    }
+
+    function reactNotice(noticeId) {
+      const target = state.notices.find(n => n.id === noticeId);
+      if (!target) return;
+      if (target.reacted) {
+        target.reacted = false;
+        target.butterflies = Math.max(0, (target.butterflies || 1) - 1);
+      } else {
+        target.reacted = true;
+        target.butterflies = (target.butterflies || 0) + 1;
+      }
+      saveToStorage('lurium_notices_v1', state.notices);
+      renderNotices();
+    }
+
+    function submitNoticeComment(e, noticeId) {
+      e.preventDefault();
+      const nameInput = document.getElementById(`nc-name-${noticeId}`);
+      const textInput = document.getElementById(`nc-text-${noticeId}`);
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+      if (!name || !text) return;
+
+      const target = state.notices.find(n => n.id === noticeId);
+      if (!target) return;
+
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+      target.comments.push({
+        id: 'nc-' + Date.now(),
+        name,
+        date: dateStr,
+        text
+      });
+
+      saveToStorage('lurium_notices_v1', state.notices);
+      renderNotices();
+      showToast(`공지에 댓글이 등록되었습니다. ${CRIMSON_BUTTERFLY_SVG}`, true);
+    }
+
+    /* ---------------------------------------------------------------------
+       11. 몽화루 (Guestbook + Crimson Butterfly Reaction)
+       --------------------------------------------------------------------- */
+    function renderGuestbook() {
+      const list = document.getElementById('guestbook-list');
+      list.innerHTML = state.guestbook.map(entry => `
+        <div class="rounded-2xl border border-gold/15 bg-obsidianLight/75 p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimsonGlow"></span>
+              <span class="text-sm text-gold/90 font-medium">${escapeHtml(entry.name)}</span>
+            </div>
+            <span class="text-[11px] text-muted/70">${entry.date}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-hanji/90 leading-relaxed mb-3.5">${escapeHtml(entry.message)}</p>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="reactButterfly('${entry.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] transition-all ${entry.reacted
+                ? 'border-crimson/70 bg-crimson/20 text-crimsonGlow'
+                : 'border-gold/20 bg-obsidian/70 text-muted hover:border-crimson/50 hover:text-crimsonGlow'}"
+            >
+              ${CRIMSON_BUTTERFLY_SVG}
+              <span>붉은 나비 ${entry.butterflies || 0}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitGuestbook(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('gb-name');
+      const msgInput = document.getElementById('gb-msg');
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+      state.guestbook.unshift({
+        id: 'gb-' + Date.now(),
+        name,
+        date: dateStr,
+        message,
+        butterflies: 1,
+        reacted: true
+      });
+      saveToStorage('lurium_guestbook_v2', state.guestbook);
+
+      nameInput.value = '';
+      msgInput.value = '';
+      renderGuestbook();
+      showToast(`붉은 나비의 흔적이 몽화루에 남았습니다. ${CRIMSON_BUTTERFLY_SVG}`, true);
+    }
+
+    function reactButterfly(entryId) {
+      const target = state.guestbook.find(item => item.id === entryId);
+      if (!target) return;
+      if (target.reacted) {
+        target.reacted = false;
+        target.butterflies = Math.max(0, (target.butterflies || 1) - 1);
+      } else {
+        target.reacted = true;
+        target.butterflies = (target.butterflies || 0) + 1;
+      }
+      saveToStorage('lurium_guestbook_v2', state.guestbook);
+      renderGuestbook();
+    }
+
+    /* ---------------------------------------------------------------------
+       12. FAQ Accordion, Inquiry Modal & Utilities
+       --------------------------------------------------------------------- */
+    function toggleFaq(index) {
+      const items = document.querySelectorAll('#faq-accordion > div');
+      items.forEach((item, i) => {
+        if (i === index) {
+          const body = item.querySelector('.faq-body');
+          const icon = item.querySelector('.faq-icon');
+          const isHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          icon.textContent = isHidden ? '−' : '+';
+        }
+      });
+    }
+
+    function openInquiryModal() {
+      const modal = document.getElementById('inquiry-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiry-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      document.getElementById('inq-contact').value = '';
+      document.getElementById('inq-detail').value = '';
+      closeInquiryModal();
+      showToast('문의가 정상적으로 접수되었습니다. 확인 후 빠르게 답변드릴게요.');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isHtml = false) {
+      const toast = document.getElementById('toast');
+      if (isHtml) {
+        toast.innerHTML = msg;
+      } else {
+        toast.textContent = msg;
+      }
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 3300);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* ---------------------------------------------------------------------
+       13. Bootstrapping on DOM Ready
+       --------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initRainCanvas();
+      document.getElementById('enter-site-btn').addEventListener('click', enterMainSite);
+      filterStories('전체');
+      navigateTo('stories');
+      renderLibrary();
+      renderNotices();
+      renderGuestbook();
+    });
+  </script>
+</body>
+</html>
+```
