@@ -496,11 +496,11 @@
         <div id="terrarium-orb" class="terrarium-orb w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
 
           <!-- Custom Uploaded Media inside the Round Sphere -->
-          <img id="orb-custom-img" src="" alt="내 테라리움 사진" class="hidden absolute inset-0 w-full h-full object-cover z-10" />
+         <img id="orb-custom-img" src="terrarium.jpg.png" alt="내 테라리움 사진" class="absolute inset-0 w-full h-full object-cover z-10" />
           <video id="orb-custom-video" class="hidden absolute inset-0 w-full h-full object-cover z-10" autoplay muted loop playsinline></video>
 
           <!-- Default Rich Ornate 2-Tier Palace Hanok SVG -->
-          <svg id="orb-default-svg" viewBox="0 0 280 280" class="w-full h-full relative z-10" aria-label="루리움 궁중 누각 유리 테라리움">
+          <svg id="orb-default-svg" viewBox="0 0 280 280" class="hidden w-full h-full relative z-10" aria-label="루리움 궁중 누각 유리 테라리움">
             <defs>
               <radialGradient id="skyGlow" cx="50%" cy="35%" r="60%">
                 <stop offset="0%" stop-color="#4A235A" stop-opacity="0.55" />
@@ -762,7 +762,7 @@
           <button
             type="button"
             onclick="document.getElementById('custom-media-input').click()"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold/35 bg-obsidianLight/80 backdrop-blur-md text-[11px] sm:text-xs text-gold/95 hover:border-gold hover:bg-plum/45 transition-all shadow-md"
+            class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold/35 bg-obsidianLight/80 backdrop-blur-md text-[11px] sm:text-xs text-gold/95 hover:border-gold hover:bg-plum/45 transition-all shadow-md"
           >
             <span>✨ 내 테라리움 사진 / 영상 불러오기</span>
           </button>
