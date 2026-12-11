@@ -1,13 +1,21 @@
-```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>루리움 (Lurium) — 붉은 나비가 인도하는 이승과 저승의 경계</title>
+  <title>루리움 (Lurium) - 붉은 나비가 인도하는 이승과 저승의 경계</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase 연결 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://ubrhncicxjvsziuzqxrg.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ULo17FdKcF0GTmE2ASsAqQ_4fPi7dz0";
+    window.luriumDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  </script>
+
 
   <!-- Google Fonts: Cormorant Garamond, Gowun Batang, Noto Serif KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2766,4 +2774,3 @@
   </script>
 </body>
 </html>
-```
