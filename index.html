@@ -2896,5 +2896,389 @@
       renderGuestbook();
     });
   </script>
+  
+  <!-- ==================== 루리움 작가 전용 관리자 패널 ==================== -->
+<button id="lurium-admin-trigger" title="작가 관리자"
+  class="fixed bottom-4 left-4 z-40 w-8 h-8 rounded-full bg-white/5 hover:bg-rose-900/60 text-white/25 hover:text-rose-200 border border-white/10 flex items-center justify-center text-xs transition-all duration-300 backdrop-blur-sm">
+  🦋
+</button>
+
+<div id="lurium-admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+  <div class="w-full max-w-3xl max-h-[88vh] overflow-hidden rounded-2xl border border-white/15 bg-[#12141c] text-gray-100 shadow-2xl flex flex-col">
+    
+    <!-- 상단 헤더 -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#181b26]">
+      <div class="flex items-center gap-2">
+        <span class="text-rose-400">🦋</span>
+        <h2 class="text-base font-semibold tracking-wide text-gray-100">Lurium 작가 관리실</h2>
+      </div>
+      <button id="lurium-admin-close" class="text-gray-400 hover:text-white text-xl leading-none px-2">&times;</button>
+    </div>
+
+    <!-- 1) 비밀번호 잠금 화면 -->
+    <div id="lurium-admin-lock" class="p-8 flex flex-col items-center justify-center gap-4">
+      <p class="text-sm text-gray-300">작가 전용 공간입니다. 비밀번호를 입력해 주세요.</p>
+      <div class="flex gap-2 w-full max-w-xs">
+        <input id="lurium-admin-pw-input" type="password" placeholder="비밀번호 입력"
+          class="flex-1 rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+        <button id="lurium-admin-pw-btn"
+          class="rounded-lg bg-rose-700 hover:bg-rose-600 px-4 py-2 text-sm font-medium text-white transition">
+          열기
+        </button>
+      </div>
+      <p id="lurium-admin-pw-err" class="text-xs text-rose-400 hidden">비밀번호가 일치하지 않습니다.</p>
+    </div>
+
+    <!-- 2) 잠금 해제 후 본문 -->
+    <div id="lurium-admin-body" class="hidden flex-1 flex-col overflow-hidden">
+      <!-- 상태 알림줄 -->
+      <div id="lurium-admin-status" class="hidden px-6 py-2 text-xs font-medium bg-white/5 border-b border-white/10"></div>
+
+      <!-- 탭 메뉴 -->
+      <div class="flex border-b border-white/10 bg-[#151822] px-6 pt-2 gap-4">
+        <button data-tab="works" class="lurium-tab-btn pb-2.5 text-sm font-medium border-b-2 border-rose-400 text-rose-300">
+          📚 작품 관리
+        </button>
+        <button data-tab="episodes" class="lurium-tab-btn pb-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200">
+          ✍️ 회차 관리
+        </button>
+      </div>
+
+      <!-- 스크롤 영역 -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+        <!-- [탭 1] 작품 관리 -->
+        <div id="lurium-tab-works" class="space-y-6">
+          <form id="lurium-work-form" class="space-y-3 bg-white/[0.03] p-4 rounded-xl border border-white/10">
+            <h3 class="text-sm font-semibold text-rose-200">새 작품 등록</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input id="lw-title" type="text" required placeholder="작품 제목 *"
+                class="rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+              <select id="lw-category"
+                class="rounded-lg bg-[#12141c] border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400">
+                <option value="이승·저승">이승·저승</option>
+                <option value="애증·집착">애증·집착</option>
+                <option value="환상·기담">환상·기담</option>
+              </select>
+              <select id="lw-length"
+                class="rounded-lg bg-[#12141c] border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400">
+                <option value="장편">장편</option>
+                <option value="중편">중편</option>
+                <option value="단편">단편</option>
+              </select>
+              <input id="lw-tags" type="text" placeholder="키워드/태그 (쉼표로 구분: 예) 동양풍, 오컬트)"
+                class="rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+              <input id="lw-free" type="number" value="3" min="0" placeholder="무료 회차 수 (기본 3)"
+                class="rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+              <input id="lw-price" type="number" value="3000" min="0" step="100" placeholder="소장 가격 (원)"
+                class="rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <input id="lw-cover" type="text" placeholder="표지 이미지 주소 URL (선택)"
+              class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+            <textarea id="lw-summary" rows="3" placeholder="작품 소개글을 입력하세요..."
+              class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400"></textarea>
+            <button type="submit"
+              class="w-full rounded-lg bg-rose-700 hover:bg-rose-600 py-2.5 text-sm font-medium text-white transition">
+              + 작품 저장하기
+            </button>
+          </form>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-gray-200">등록된 작품 목록</h3>
+              <button id="lurium-refresh-works" type="button" class="text-xs text-gray-400 hover:text-white underline">새로고침</button>
+            </div>
+            <div id="lurium-works-list" class="space-y-2 text-sm text-gray-400">
+              불러오는 중...
+            </div>
+          </div>
+        </div>
+
+        <!-- [탭 2] 회차 관리 -->
+        <div id="lurium-tab-episodes" class="hidden space-y-6">
+          <div class="space-y-2">
+            <label class="text-xs text-gray-400">회차를 관리할 작품 선택</label>
+            <select id="le-work-select"
+              class="w-full rounded-lg bg-[#12141c] border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400">
+              <option value="">작품을 먼저 선택하세요</option>
+            </select>
+          </div>
+
+          <form id="lurium-ep-form" class="space-y-3 bg-white/[0.03] p-4 rounded-xl border border-white/10">
+            <h3 class="text-sm font-semibold text-rose-200">새 회차 등록</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input id="le-number" type="number" required min="1" placeholder="회차 번호 (예: 1) *"
+                class="rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+              <input id="le-title" type="text" required placeholder="회차 제목 (예: 프롤로그) *"
+                class="md:col-span-2 rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+            </div>
+            <textarea id="le-content" rows="8" required placeholder="소설 본문을 여기에 붙여넣어 주세요..."
+              class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-2 text-sm text-white leading-relaxed focus:outline-none focus:border-rose-400"></textarea>
+            <button type="submit"
+              class="w-full rounded-lg bg-rose-700 hover:bg-rose-600 py-2.5 text-sm font-medium text-white transition">
+              + 회차 저장하기
+            </button>
+          </form>
+
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-gray-200">등록된 회차 목록</h3>
+            <div id="lurium-episodes-list" class="space-y-2 text-sm text-gray-400">
+              작품을 선택하면 회차 목록이 표시됩니다.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const ADMIN_PASSCODE = "lurium1526";
+
+    const trigger = document.getElementById("lurium-admin-trigger");
+    const modal = document.getElementById("lurium-admin-modal");
+    const closeBtn = document.getElementById("lurium-admin-close");
+    const lockBox = document.getElementById("lurium-admin-lock");
+    const bodyBox = document.getElementById("lurium-admin-body");
+    const pwInput = document.getElementById("lurium-admin-pw-input");
+    const pwBtn = document.getElementById("lurium-admin-pw-btn");
+    const pwErr = document.getElementById("lurium-admin-pw-err");
+    const statusEl = document.getElementById("lurium-admin-status");
+
+    const tabBtns = document.querySelectorAll(".lurium-tab-btn");
+    const tabWorks = document.getElementById("lurium-tab-works");
+    const tabEpisodes = document.getElementById("lurium-tab-episodes");
+
+    const workForm = document.getElementById("lurium-work-form");
+    const worksListEl = document.getElementById("lurium-works-list");
+    const refreshWorksBtn = document.getElementById("lurium-refresh-works");
+
+    const epWorkSelect = document.getElementById("le-work-select");
+    const epForm = document.getElementById("lurium-ep-form");
+    const episodesListEl = document.getElementById("lurium-episodes-list");
+
+    let cachedWorks = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.remove("hidden", "text-emerald-300", "text-rose-300");
+      statusEl.classList.add(isError ? "text-rose-300" : "text-emerald-300");
+      setTimeout(() => statusEl.classList.add("hidden"), 4000);
+    }
+
+    function openModal() {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (sessionStorage.getItem("lurium_admin_unlocked") === "1") {
+        unlockAdmin();
+      } else {
+        pwInput.value = "";
+        pwErr.classList.add("hidden");
+        setTimeout(() => pwInput.focus(), 50);
+      }
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function unlockAdmin() {
+      sessionStorage.setItem("lurium_admin_unlocked", "1");
+      lockBox.classList.add("hidden");
+      bodyBox.classList.remove("hidden");
+      bodyBox.classList.add("flex");
+      loadWorks();
+    }
+
+    function switchTab(tabName) {
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("border-rose-400", active);
+        btn.classList.toggle("text-rose-300", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-gray-400", !active);
+      });
+      tabWorks.classList.toggle("hidden", tabName !== "works");
+      tabEpisodes.classList.toggle("hidden", tabName !== "episodes");
+    }
+
+    async function loadWorks() {
+      worksListEl.innerHTML = "<p class='text-xs text-gray-400'>불러오는 중...</p>";
+      try {
+        cachedWorks = await window.luriumAdmin.listWorks();
+        renderWorksList();
+        renderWorkSelect();
+      } catch (err) {
+        worksListEl.innerHTML = `<p class='text-xs text-rose-400'>불러오기 실패: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderWorksList() {
+      if (!cachedWorks.length) {
+        worksListEl.innerHTML = "<p class='text-xs text-gray-500'>아직 등록된 작품이 없습니다.</p>";
+        return;
+      }
+      worksListEl.innerHTML = cachedWorks.map((w) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-white/[0.04] border border-white/10">
+          <div class="min-w-0">
+            <p class="font-medium text-gray-100 truncate">${escapeHtml(w.title)}</p>
+            <p class="text-xs text-gray-400">${escapeHtml(w.category)} · ${escapeHtml(w.length_type)} · 무료 ${w.free_episodes ?? 0}화 · ${Number(w.price || 0).toLocaleString()}원</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-manage-ep="${w.id}" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-gray-200">회차 관리</button>
+            <button data-del-work="${w.id}" class="px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-800 text-xs text-rose-200">삭제</button>
+          </div>
+        </div>
+      `).join("");
+
+      worksListEl.querySelectorAll("[data-manage-ep]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          epWorkSelect.value = btn.dataset.manageEp;
+          switchTab("episodes");
+          loadEpisodes(btn.dataset.manageEp);
+        });
+      });
+
+      worksListEl.querySelectorAll("[data-del-work]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("이 작품과 연결된 회차를 모두 삭제할까요?")) return;
+          try {
+            await window.luriumAdmin.deleteWork(btn.dataset.delWork);
+            showStatus("작품이 삭제되었습니다.");
+            loadWorks();
+          } catch (err) {
+            showStatus("삭제 실패: " + err.message, true);
+          }
+        });
+      });
+    }
+
+    function renderWorkSelect() {
+      const current = epWorkSelect.value;
+      epWorkSelect.innerHTML = `<option value="">작품을 먼저 선택하세요</option>` +
+        cachedWorks.map((w) => `<option value="${w.id}">${escapeHtml(w.title)}</option>`).join("");
+      if (current) epWorkSelect.value = current;
+    }
+
+    async function loadEpisodes(workId) {
+      if (!workId) {
+        episodesListEl.innerHTML = "<p class='text-xs text-gray-500'>작품을 선택하면 회차 목록이 표시됩니다.</p>";
+        return;
+      }
+      episodesListEl.innerHTML = "<p class='text-xs text-gray-400'>회차 불러오는 중...</p>";
+      try {
+        const eps = await window.luriumAdmin.listEpisodes(workId);
+        if (!eps.length) {
+          episodesListEl.innerHTML = "<p class='text-xs text-gray-500'>등록된 회차가 없습니다.</p>";
+          return;
+        }
+        episodesListEl.innerHTML = eps.map((ep) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-white/[0.04] border border-white/10">
+            <div class="min-w-0">
+              <p class="font-medium text-gray-100 truncate">${ep.episode_number}화. ${escapeHtml(ep.title)}</p>
+              <p class="text-xs text-gray-400 truncate">${escapeHtml(ep.content).slice(0, 60)}...</p>
+            </div>
+            <button data-del-ep="${ep.id}" class="shrink-0 px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-800 text-xs text-rose-200">삭제</button>
+          </div>
+        `).join("");
+
+        episodesListEl.querySelectorAll("[data-del-ep]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("이 회차를 삭제할까요?")) return;
+            try {
+              await window.luriumAdmin.deleteEpisode(btn.dataset.delEp);
+              showStatus("회차가 삭제되었습니다.");
+              loadEpisodes(workId);
+            } catch (err) {
+              showStatus("삭제 실패: " + err.message, true);
+            }
+          });
+        });
+      } catch (err) {
+        episodesListEl.innerHTML = `<p class='text-xs text-rose-400'>불러오기 실패: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    // 이벤트 연결
+    trigger.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    // 단축키: Ctrl + Shift + L
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        openModal();
+      }
+    });
+
+    function checkPassword() {
+      if (pwInput.value === ADMIN_PASSCODE) {
+        unlockAdmin();
+      } else {
+        pwErr.classList.remove("hidden");
+        pwInput.select();
+      }
+    }
+    pwBtn.addEventListener("click", checkPassword);
+    pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkPassword(); });
+
+    tabBtns.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    refreshWorksBtn.addEventListener("click", loadWorks);
+    epWorkSelect.addEventListener("change", () => loadEpisodes(epWorkSelect.value));
+
+    workForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await window.luriumAdmin.createWork({
+          title: document.getElementById("lw-title").value,
+          category: document.getElementById("lw-category").value,
+          length_type: document.getElementById("lw-length").value,
+          tags: document.getElementById("lw-tags").value,
+          free_episodes: document.getElementById("lw-free").value,
+          price: document.getElementById("lw-price").value,
+          cover_url: document.getElementById("lw-cover").value,
+          summary: document.getElementById("lw-summary").value,
+        });
+        workForm.reset();
+        showStatus("새 작품이 등록되었습니다!");
+        loadWorks();
+      } catch (err) {
+        showStatus("작품 등록 실패: " + err.message, true);
+      }
+    });
+
+    epForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const workId = epWorkSelect.value;
+      if (!workId) return showStatus("먼저 작품을 선택해 주세요.", true);
+      try {
+        await window.luriumAdmin.createEpisode({
+          work_id: workId,
+          episode_number: document.getElementById("le-number").value,
+          title: document.getElementById("le-title").value,
+          content: document.getElementById("le-content").value,
+        });
+        epForm.reset();
+        showStatus("새 회차가 등록되었습니다!");
+        loadEpisodes(workId);
+      } catch (err) {
+        showStatus("회차 등록 실패: " + err.message, true);
+      }
+    });
+  })();
+</script>
+<!-- ==================== 루리움 작가 전용 관리자 패널 끝 ==================== -->
 </body>
 </html>
