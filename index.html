@@ -15,6 +15,130 @@
     const SUPABASE_ANON_KEY = "sb_publishable_ULo17FdKcF0GTmE2ASsAqQ_4fPi7dz0";
     window.luriumDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   </script>
+  <script>
+  window.luriumAdmin = {
+    // 1) 전체 작품 목록 불러오기
+    async listWorks() {
+      if (!window.luriumDb) throw new Error('Supabase 클라이언트가 초기화되지 않았습니다.');
+      const { data, error } = await window.luriumDb
+        .from('works')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      return data || [];
+    },
+
+    // 2) 새 작품 등록하기
+    async createWork({ title, summary = '', category = '이승·저승', length_type = '장편', tags = [], price = 3000, free_episodes = 3, cover_url = '' }) {
+      const normalizedTags = Array.isArray(tags)
+        ? tags.map(t => String(t).trim()).filter(Boolean)
+        : String(tags || '').split(',').map(t => t.trim()).filter(Boolean);
+
+      const { data, error } = await window.luriumDb
+        .from('works')
+        .insert([{
+          title: String(title).trim(),
+          summary,
+          category,
+          length_type,
+          tags: normalizedTags,
+          price: Number(price) || 0,
+          free_episodes: Number(free_episodes) || 0,
+          cover_url: cover_url || null
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 3) 기존 작품 수정하기
+    async updateWork(workId, patch = {}) {
+      const updates = { ...patch };
+      if (typeof updates.tags === 'string') {
+        updates.tags = updates.tags.split(',').map(t => t.trim()).filter(Boolean);
+      }
+      if (updates.price !== undefined) updates.price = Number(updates.price) || 0;
+      if (updates.free_episodes !== undefined) updates.free_episodes = Number(updates.free_episodes) || 0;
+
+      const { data, error } = await window.luriumDb
+        .from('works')
+        .update(updates)
+        .eq('id', workId)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 4) 작품 삭제하기 (연결된 회차도 cascade 설정에 따라 함께 정리됨)
+    async deleteWork(workId) {
+      const { error } = await window.luriumDb
+        .from('works')
+        .delete()
+        .eq('id', workId);
+      if (error) throw error;
+      return true;
+    },
+
+    // 5) 특정 작품의 회차 목록 불러오기
+    async listEpisodes(workId) {
+      const { data, error } = await window.luriumDb
+        .from('episodes')
+        .select('*')
+        .eq('work_id', workId)
+        .order('episode_number', { ascending: true });
+      if (error) throw error;
+      return data || [];
+    },
+
+    // 6) 새 회차 등록하기
+    async createEpisode({ work_id, episode_number, title, content }) {
+      if (!work_id) throw new Error('작품(work_id)을 먼저 선택해 주세요.');
+      const { data, error } = await window.luriumDb
+        .from('episodes')
+        .insert([{
+          work_id,
+          episode_number: Number(episode_number),
+          title: String(title).trim(),
+          content: String(content)
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 7) 회차 수정하기
+    async updateEpisode(episodeId, patch = {}) {
+      const updates = { ...patch };
+      if (updates.episode_number !== undefined) updates.episode_number = Number(updates.episode_number);
+
+      const { data, error } = await window.luriumDb
+        .from('episodes')
+        .update(updates)
+        .eq('id', episodeId)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+
+    // 8) 회차 삭제하기
+    async deleteEpisode(episodeId) {
+      const { error } = await window.luriumDb
+        .from('episodes')
+        .delete()
+        .eq('id', episodeId);
+      if (error) throw error;
+      return true;
+    }
+  };
+</script>
 
 
   <!-- Google Fonts: Cormorant Garamond, Gowun Batang, Noto Serif KR -->
