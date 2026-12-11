@@ -3280,5 +3280,89 @@
   })();
 </script>
 <!-- ==================== 루리움 작가 전용 관리자 패널 끝 ==================== -->
+<script>
+  // Supabase 실제 작품·회차를 루리움 메인 화면(NOVELS)에 자동 연결
+  window.syncLuriumWorksFromDb = async function () {
+    if (!window.luriumDb || typeof NOVELS === 'undefined') return;
+
+    try {
+      const [{ data: works, error: wErr }, { data: episodes, error: eErr }] = await Promise.all([
+        window.luriumDb.from('works').select('*').order('created_at', { ascending: false }),
+        window.luriumDb.from('episodes').select('*')
+      ]);
+
+      if (wErr) throw wErr;
+      if (eErr) throw eErr;
+      if (!works || works.length === 0) return; // DB에 작품이 없으면 기존 샘플 유지
+
+      const gradients = [
+        'from-[#2F1126] via-[#170C1D] to-[#0E0B14]',
+        'from-[#1B1833] via-[#121024] to-[#0B0A14]',
+        'from-[#2A141E] via-[#180E18] to-[#0E0B14]'
+      ];
+
+      const defaultButterflySvg = `
+        <svg viewBox="0 0 200 240" class="w-full h-full">
+          <circle cx="100" cy="76" r="34" fill="rgba(232,198,122,0.12)" />
+          <g transform="translate(82, 108)" style="filter: drop-shadow(0 0 8px rgba(255,69,103,0.85));">
+            <path d="M14 14 C8 4, 0 5, 2 13 C4 18, 9 19, 14 16 C19 19, 24 18, 26 13 C28 5, 20 4, 14 14 Z" fill="#FF4567" />
+            <path d="M14 16 C10 19, 6 24, 9 26 C12 27, 13 22, 14 19 C15 22, 16 27, 19 26 C22 24, 18 19, 14 16 Z" fill="#D9284B" />
+          </g>
+        </svg>
+      `;
+
+      const dbNovels = works.map((w, idx) => {
+        const workEps = (episodes || [])
+          .filter((ep) => String(ep.work_id) === String(w.id))
+          .sort((a, b) => (a.episode_number ?? a.num ?? 0) - (b.episode_number ?? b.num ?? 0));
+
+        const chapters = workEps.map((ep, epIdx) => {
+          const rawText = String(ep.content ?? ep.body ?? '').trim();
+          const paragraphs = rawText
+            ? rawText.split(/\n+/).map((p) => p.trim()).filter(Boolean)
+            : ['아직 등록된 본문이 없습니다.'];
+
+          return {
+            num: Number(ep.episode_number ?? ep.num ?? epIdx + 1),
+            title: ep.title || `${epIdx + 1}화`,
+            paragraphs
+          };
+        });
+
+        const coverUrl = (w.cover_url || '').trim();
+        const svgArt = coverUrl
+          ? `<img src="${coverUrl}" alt="${w.title || '표지'}" class="w-full h-full object-cover rounded-lg" />`
+          : defaultButterflySvg;
+
+        return {
+          id: String(w.id),
+          title: w.title || '제목 없는 작품',
+          category: w.category || '이승·저승',
+          lengthType: w.length_type || '장편',
+          copy: w.summary || '루리움에 새롭게 기록된 이야기입니다.',
+          price: Number(w.price ?? 0),
+          totalEps: chapters.length,
+          coverGradient: gradients[idx % gradients.length],
+          svgArt,
+          chapters
+        };
+      });
+
+      // 기존 가상 작품 배열을 DB 실제 작품으로 교체
+      NOVELS.splice(0, NOVELS.length, ...dbNovels);
+
+      if (typeof renderStories === 'function') renderStories();
+      if (typeof renderLibrary === 'function') renderLibrary();
+    } catch (err) {
+      console.error('루리움 작품 불러오기 오류:', err);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.syncLuriumWorksFromDb);
+  } else {
+    window.syncLuriumWorksFromDb();
+  }
+</script>
 </body>
 </html>
