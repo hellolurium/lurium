@@ -3038,8 +3038,7 @@
 
 <script>
   (function () {
-    const ADMIN_PASSCODE = "lurium1526";
-
+   const ADMIN_EMAIL = "lurium.official@gmail.com";
     const trigger = document.getElementById("lurium-admin-trigger");
     const modal = document.getElementById("lurium-admin-modal");
     const closeBtn = document.getElementById("lurium-admin-close");
@@ -3079,18 +3078,21 @@
       setTimeout(() => statusEl.classList.add("hidden"), 4000);
     }
 
-    function openModal() {
+      async function openModal() {
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      if (sessionStorage.getItem("lurium_admin_unlocked") === "1") {
+      const { data } = await window.luriumDb.auth.getSession();
+      if (data?.session?.user?.email === ADMIN_EMAIL) {
         unlockAdmin();
       } else {
+        lockBox.classList.remove("hidden");
+        bodyBox.classList.add("hidden");
+        bodyBox.classList.remove("flex");
         pwInput.value = "";
         pwErr.classList.add("hidden");
         setTimeout(() => pwInput.focus(), 50);
       }
     }
-
     function closeModal() {
       modal.classList.add("hidden");
       modal.classList.remove("flex");
@@ -3223,17 +3225,33 @@
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") {
         e.preventDefault();
         openModal();
-      }
+        }
     });
-
-    function checkPassword() {
-      if (pwInput.value === ADMIN_PASSCODE) {
-        unlockAdmin();
-      } else {
+      async function checkPassword() {
+      const password = pwInput.value.trim();
+      if (!password) return;
+      pwErr.classList.add("hidden");
+      pwBtn.disabled = true;
+      pwBtn.textContent = "확인 중...";
+      try {
+        const { data, error } = await window.luriumDb.auth.signInWithPassword({
+          email: ADMIN_EMAIL,
+          password
+        });
+        if (error || data?.user?.email !== ADMIN_EMAIL) {
+          pwErr.classList.remove("hidden");
+          pwInput.select();
+        } else {
+          unlockAdmin();
+        }
+      } catch (err) {
         pwErr.classList.remove("hidden");
         pwInput.select();
+      } finally {
+        pwBtn.disabled = false;
+        pwBtn.textContent = "열기";
       }
-    }
+        }
     pwBtn.addEventListener("click", checkPassword);
     pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkPassword(); });
 
